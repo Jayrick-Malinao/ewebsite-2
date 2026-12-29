@@ -1,0 +1,900 @@
+.inventory-heading-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.inventory-heading-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.inventory-summary {
+  padding: 1.5rem;
+}
+
+.inventory-summary-title,
+.inventory-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.inventory-summary-title {
+  align-items: flex-end;
+}
+
+.inventory-summary-title h3 {
+  margin: 0;
+  color: #164238;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.inventory-summary-title p {
+  margin: 0.5rem 0 0;
+  color: #6d817a;
+  font-size: 0.8rem;
+}
+
+.inventory-summary-title > strong,
+.inventory-progress-label {
+  color: #164238;
+  font-size: 0.78rem;
+}
+
+.inventory-progress-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+}
+
+.inventory-progress {
+  appearance: none;
+  width: 100%;
+  height: 0.9rem;
+  margin-top: 0.6rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  background: #e8f1ec;
+  accent-color: #168b70;
+}
+
+.inventory-progress::-webkit-progress-bar {
+  border-radius: 999px;
+  background: #e8f1ec;
+  box-shadow: inset 2px 2px 5px rgba(107, 134, 124, 0.12);
+}
+
+.inventory-progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: #168b70;
+}
+
+.inventory-progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: #168b70;
+}
+
+.inventory-progress.is-expired::-webkit-progress-value {
+  background: #b42323;
+}
+
+.inventory-progress.is-expired::-moz-progress-bar {
+  background: #b42323;
+}
+
+.inventory-progress.is-expired {
+  accent-color: #b42323;
+}
+
+.inventory-progress-grid small {
+  display: block;
+  margin-top: 0.2rem;
+  color: #6d817a;
+  font-size: 0.7rem;
+}
+
+.inventory-table .inventory-group th {
+  background: #edf5f0;
+  color: #164238;
+}
+
+.inventory-badge {
+  display: inline-flex;
+  border: 1px solid #cce8da;
+  border-radius: 999px;
+  background: #e7f7ef;
+  padding: 0.35rem 0.65rem;
+  color: #126647;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.inventory-badge.is-expired {
+  border-color: #edc7c3;
+  background: #fcefed;
+  color: #b42323;
+}
+
+.inventory-badge.is-warning {
+  border-color: #efdbb8;
+  background: #fcf1df;
+  color: #a05e03;
+}
+
+.inventory-expired-text {
+  color: #b42323;
+}
+
+.inventory-footer {
+  border-top: 1px solid #dfece5;
+  padding: 0.9rem 1.5rem;
+  color: #6d817a;
+  font-size: 0.75rem;
+}
+
+.program-empty {
+  padding: 3rem 1rem;
+  color: #6d817a;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .inventory-progress-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .inventory-summary-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* ---------- Medical inventory: alignment, group colours, row hover ---------- */
+.resident-route .inventory-table thead th,
+.resident-route .inventory-table tbody td {
+  text-align: left;
+  vertical-align: middle;
+}
+.resident-route .inventory-table th:nth-child(3),
+.resident-route .inventory-table td:nth-child(3) {
+  text-align: right;
+}
+.resident-route .inventory-table th:first-child,
+.resident-route .inventory-table td:first-child {
+  padding-left: 1.25rem;
+}
+.resident-route .inventory-table .inventory-group.is-expired th {
+  background: #FBE9E7;
+  color: #B42323;
+}
+.resident-route .inventory-table .inventory-group.is-unexpired th {
+  background: #e2f2eb;
+  color: #0F6F5A;
+}
+.resident-route .inventory-table tbody tr:not(.inventory-group):hover td {
+  background: #EEF6F2;
+}
+.resident-route .inventory-footer {
+  padding: 0.9rem 1.25rem;
+}
+
+/* ---------- Medical inventory: search, filter and low-stock badge ---------- */
+.resident-route .inventory-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid #71867d;
+}
+.resident-route .inventory-filter input,
+.resident-route .inventory-filter select {
+  min-height: 2.5rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid #71867d;
+  border-radius: 12px;
+  background: #E6EEEA;
+  color: #1F2D28;
+  font: inherit;
+}
+.resident-route .inventory-filter input[type="search"] { flex: 1 1 220px; min-width: 0; }
+.resident-route .inventory-filter select { flex: 0 1 200px; }
+.resident-route .inventory-badge.is-low {
+  margin-left: 0.5rem;
+  background: #FDF1E7;
+  color: #B85A12;
+  border: 1px solid #E87928;
+}
+
+/* ---------- Inventory insights: charts ---------- */
+.resident-route .inventory-charts { margin-top: 1.25rem; }
+.resident-route .inventory-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  padding: 0 1.25rem 1.25rem;
+}
+.resident-route .inventory-chart-card {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid #71867d;
+  border-radius: 16px;
+  background: #E6EEEA;
+}
+.resident-route .inventory-chart-card h4 { margin: 0; font-size: 0.95rem; color: #0F6F5A; }
+.resident-route .inventory-chart-card > p { margin: 0.25rem 0 0.9rem; font-size: 0.78rem; color: #40584E; }
+.resident-route .inv-wide { grid-column: 1 / -1; }
+.resident-route .inv-valid { background: #168B70; }
+.resident-route .inv-warning { background: #E87928; }
+.resident-route .inv-expired { background: #B42323; }
+.resident-route .inv-empty { font-size: 0.85rem; color: #40584E; }
+
+.resident-route .inv-bars { display: flex; align-items: flex-end; gap: 0.35rem; height: 170px; }
+.resident-route .inv-col {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.3rem;
+}
+.resident-route .inv-col small { font-size: 0.65rem; font-weight: 700; color: #40584E; }
+.resident-route .inv-stack {
+  width: 100%;
+  max-width: 26px;
+  height: calc(100% - 1.4rem);
+  display: flex;
+  flex-direction: column-reverse;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #dfece5;
+}
+.resident-route .inv-stack span { display: block; width: 100%; }
+.resident-route .inv-grouped .inv-pair {
+  width: 100%;
+  max-width: 34px;
+  height: calc(100% - 1.4rem);
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+.resident-route .inv-grouped .inv-pair span { flex: 1; min-height: 0; border-radius: 6px 6px 0 0; }
+
+.resident-route .inv-hbars { display: grid; gap: 0.55rem; }
+.resident-route .inv-hbar {
+  display: grid;
+  grid-template-columns: minmax(80px, 1fr) 2fr auto;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  color: #1F2D28;
+}
+.resident-route .inv-hbar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.resident-route .inv-hbar strong { font-size: 0.8rem; }
+.resident-route .inv-track { height: 0.7rem; border-radius: 999px; background: #dfece5; overflow: hidden; }
+.resident-route .inv-track i { display: block; height: 100%; border-radius: 999px; }
+
+.resident-route .inv-donut-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+.resident-route .inv-donut {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.resident-route .inv-donut::after {
+  content: "";
+  position: absolute;
+  inset: 28%;
+  border-radius: 50%;
+  background: #E6EEEA;
+}
+.resident-route .inv-donut span {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1F2D28;
+}
+.resident-route .inv-donut span small { font-size: 0.7rem; font-weight: 600; color: #40584E; }
+.resident-route .inv-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; font-size: 0.85rem; }
+.resident-route .inv-legend li { display: flex; align-items: center; gap: 0.5rem; }
+.resident-route .inv-legend i,
+.resident-route .inv-legend-row i { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; }
+.resident-route .inv-legend-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.6rem; font-size: 0.78rem; color: #40584E; }
+.resident-route .inv-legend-row span { display: inline-flex; align-items: center; gap: 0.35rem; }
+
+/* ---------- Inventory insights: chart box inside each card ---------- */
+.resident-route .inv-box {
+  padding: 0.9rem;
+  border: 1px solid #71867d;
+  border-radius: 14px;
+  background: #E6EEEA;
+}
+
+/* ---------- Inventory insights: icons and fonts matching Event Progress ---------- */
+.resident-route .inv-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+.resident-route .inv-card-head h4 {
+  margin: 0;
+  color: #1F2D28;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.resident-route .inv-card-head p {
+  margin: 0.2rem 0 0;
+  color: #40584E;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+.resident-route .inv-card-head .households-icon svg { width: 1.1rem; height: 1.1rem; }
+.resident-route .inventory-chart-card > .inv-empty { margin: 0; }
+
+/* ---------- Stock in vs stock out: more visible bars and pill legend ---------- */
+.resident-route .inv-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: -0.4rem 0 0.9rem;
+}
+.resident-route .inv-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.8rem;
+  border-radius: 12px;
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.resident-route .inv-pill.inv-valid { background: #168B70; }
+.resident-route .inv-pill.inv-warning { background: #E87928; }
+.resident-route .inv-wide .inv-bars { height: 260px; gap: 0.6rem; }
+.resident-route .inv-wide .inv-col small { font-size: 0.75rem; }
+.resident-route .inv-grouped .inv-pair {
+  max-width: 56px;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #dfece5;
+  overflow: hidden;
+}
+.resident-route .inv-grouped .inv-pair span { border-radius: 6px 6px 0 0; }
+
+/* ---------- Record cards: icon, name, medicine, hover lift ---------- */
+.resident-route .inv-records {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.resident-route .inv-record-card {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #71867d;
+  border-radius: 14px;
+  background: #F3F8F5;
+  color: #1F2D28;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: none;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.resident-route .inv-record-card:hover,
+.resident-route .inv-record-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: #168B70;
+}
+.resident-route .inv-record-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid #71867d;
+  border-radius: 999px;
+  background: #E6EEEA;
+  color: #0F6F5A;
+}
+.resident-route .inv-record-icon svg { width: 1.2rem; height: 1.2rem; }
+.resident-route .inv-record-text { display: grid; min-width: 0; gap: 0.15rem; }
+.resident-route .inv-record-text strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+.resident-route .inv-record-text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #40584E;
+  font-size: 0.78rem;
+}
+.resident-route .inv-record-card .inv-pill { font-size: 0.75rem; white-space: nowrap; }
+
+/* ---------- Record details dialog: centred, theme colours ---------- */
+.ui-record-dialog {
+  width: min(92vw, 480px) !important;
+  max-width: min(92vw, 480px) !important;
+}
+.ui-record-dialog .inv-record-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.ui-record-dialog .inv-record-dialog-head h3 { margin: 0; }
+.inv-record-close {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid #71867d;
+  border-radius: 999px;
+  background: #E6EEEA;
+  color: #0F6F5A;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: none;
+}
+.inv-record-close:hover,
+.inv-record-close:focus-visible {
+  background: #168B70;
+  border-color: #168B70;
+  color: #FFFFFF;
+}
+.ui-record-dialog .inv-record-dialog-rows {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+}
+.ui-record-dialog .inv-record-dialog-rows > div {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #71867d;
+  border-radius: 12px;
+  background: #F3F8F5;
+}
+.ui-record-dialog dt {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #40584E;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ui-record-dialog dd {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #1F2D28;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Quantity by expiry status: two status containers ---------- */
+.resident-route .inventory-progress-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.resident-route .inv-status-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid #71867d;
+  border-radius: 16px;
+  background: #F3F8F5;
+}
+.resident-route .inv-status-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border: 1px solid #71867d;
+  border-radius: 999px;
+  background: #E6EEEA;
+  color: #0F6F5A;
+}
+.resident-route .inv-status-icon svg { width: 1.3rem; height: 1.3rem; }
+.resident-route .inv-status-card.is-expired .inv-status-icon {
+  border-color: #E8B4B4;
+  background: #FBE9E7;
+  color: #B42323;
+}
+.resident-route .inv-status-body { min-width: 0; }
+
+/* ---------- Status column: closer to Quantity ---------- */
+.resident-route .inventory-table th:nth-child(3),
+.resident-route .inventory-table td:nth-child(3) {
+  text-align: left;
+}
+.resident-route .inventory-table th:nth-child(4),
+.resident-route .inventory-table td:nth-child(4) {
+  padding-left: 0.5rem;
+}
+
+/* ---------- Space between the insights and the stock directory ---------- */
+.resident-route .inventory-charts + .households-directory {
+  margin-top: 1.25rem;
+}
+
+/* ---------- Filter dropdown: white panel, black text ---------- */
+.resident-route .inventory-filter-menu {
+  position: relative;
+}
+.resident-route .inventory-filter-menu > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.resident-route .inventory-filter-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.resident-route .inventory-filter-panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 30;
+  min-width: 220px;
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.75rem;
+  border: 1px solid #71867d;
+  border-radius: 14px;
+  background: #FFFFFF;
+  color: #000000;
+  box-shadow: none;
+}
+.resident-route .inventory-filter-option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.resident-route .inventory-filter-option:hover { background: #EEF6F2; }
+.resident-route .inventory-filter-option span { color: #000000; font-size: 0.9rem; }
+.resident-route .inventory-filter-panel > .resident-button { justify-self: end; margin-top: 0.3rem; }
+
+/* ---------- Filter dropdown: auto-applying status buttons ---------- */
+.resident-route .inventory-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.resident-route .inventory-filter > input[type="search"] {
+  flex: 1 1 220px;
+}
+.resident-route .inventory-filter-panel {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 200px;
+}
+.resident-route button.inventory-filter-option {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.5rem 0.65rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+  color: #000000;
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+}
+.resident-route button.inventory-filter-option:hover,
+.resident-route button.inventory-filter-option:focus-visible {
+  background: #EEF6F2;
+  color: #000000;
+}
+.resident-route button.inventory-filter-option.is-active {
+  font-weight: 700;
+  color: #0F6F5A;
+}
+
+/* ---------- Stock Records container below Inventory Insights ---------- */
+.inventory-charts + .inventory-records {
+  margin-top: 1.25rem;
+}
+.inventory-records + .households-directory {
+  margin-top: 1.25rem;
+}
+
+/* ---------- Align Stock out / Stock in record cards with the other containers ---------- */
+.resident-route .inventory-records .inventory-chart-grid {
+  padding: 0;
+}
+
+/* ---------- Record list pager ---------- */
+.resident-route .inv-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+  font-size: 0.85rem;
+  color: #40584E;
+}
+.resident-route .inv-pager .resident-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Medical Stock Directory: mobile layout ---------- */
+@media (max-width: 700px) {
+  .resident-route .inventory-filter {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+  }
+  .resident-route .inventory-filter > input[type="search"] {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 44px;
+  }
+  .resident-route .inventory-filter > .resident-button,
+  .resident-route .inventory-filter-menu > summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+  .resident-route .inventory-filter-menu {
+    width: 100%;
+  }
+  .resident-route .inventory-filter-panel {
+    left: 0;
+    right: 0;
+    min-width: 0;
+  }
+  .resident-route .households-count {
+    margin-left: 1rem;
+  }
+  .resident-route .households-table tbody tr {
+    padding: 1rem;
+    margin: 0 0.75rem 0.75rem;
+    border-radius: 16px;
+  }
+  .resident-route .households-table tbody td {
+    padding: 0.35rem 0;
+  }
+  .resident-route .households-table tfoot,
+  .resident-route .households-table thead {
+    display: none;
+  }
+}
+
+/* ---------- Medical Stock Directory: mobile search row (single line) ---------- */
+@media (max-width: 700px) {
+  .resident-route .inventory-filter {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+  }
+  .resident-route .inventory-filter > input[type="search"] {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    min-height: 44px;
+  }
+  .resident-route .inventory-filter > .resident-button,
+  .resident-route .inventory-filter-menu > summary {
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 44px;
+    padding: 0 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  .resident-route .inventory-filter-menu {
+    flex: 0 0 auto;
+    width: auto;
+  }
+  .resident-route .inventory-filter-panel {
+    left: auto;
+    right: 0;
+    min-width: 200px;
+  }
+}
+
+/* ---------- Medical Stock Directory: ⋮ menu on the right side of each card (mobile) ---------- */
+@media (max-width: 700px) {
+  .resident-route .households-table tbody tr:not(.inventory-group) {
+    position: relative;
+    padding-right: 3.5rem;
+  }
+  .resident-route .households-table tbody tr:not(.inventory-group) > td:last-child {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    width: auto;
+    padding: 0;
+  }
+}
+
+/* ---------- Medical Stock Directory: ⋮ menu at the top-right of each mobile card ---------- */
+@media (max-width: 700px) {
+  .resident-route .inventory-mobile-card {
+    position: relative;
+    padding-right: 3.5rem;
+  }
+  .resident-route .inventory-mobile-card .visit-actions {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+  }
+}
+
+/* ---------- Medical Stock Directory: nudge the medicine name right on mobile cards ---------- */
+@media (max-width: 700px) {
+  .resident-route .inventory-mobile-card > strong {
+    display: block;
+    text-align: left;
+    padding-left: 0.75rem;
+  }
+}
+
+/* ---------- Inventory Insights: cards fill their height, medicine list scrolls ---------- */
+.resident-route .inventory-chart-card {
+  display: flex;
+  flex-direction: column;
+}
+.resident-route .inventory-chart-card > .inv-box {
+  flex: 1 1 auto;
+}
+.resident-route .inv-hbars {
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 0.35rem;
+}
+
+/* ---------- Medical Stock Directory: separate Expired and Unexpired containers ---------- */
+.resident-route .inventory-group-card {
+  margin: 0 1rem 1rem;
+  padding: 0.75rem;
+  border: 1px solid rgba(143, 163, 155, 0.55);
+  border-radius: 16px;
+  background: #EEF5F1;
+  box-shadow: none;
+}
+.resident-route .inventory-group-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0.15rem 0.35rem 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0F6F5A;
+}
+.resident-route .inventory-group-title span {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid #71867d;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #40584E;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.resident-route .inventory-group-card.is-expired .inventory-group-title {
+  color: #B42323;
+}
+.resident-route .inventory-group-card .health-table-scroll {
+  overflow-x: auto;
+}
+.resident-route .inventory-group-card .households-table tbody tr {
+  background: transparent;
+}
+
+/* ---------- Medical Stock Directory: centred titles, no line above the header, strong row colours ---------- */
+.resident-route .inventory-group-title {
+  justify-content: center;
+  border: 0 !important;
+}
+.resident-route .inventory-group-card .health-table-scroll {
+  border-top: 0 !important;
+}
+.resident-route .inventory-group-card .households-table thead,
+.resident-route .inventory-group-card .households-table thead tr,
+.resident-route .inventory-group-card .households-table thead th {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}
+.resident-route .inventory-group-card.is-expired .households-table tbody tr,
+.resident-route .inventory-group-card.is-expired .households-table tbody tr td,
+.resident-route .inventory-group-card.is-expired .inventory-mobile-card {
+  background: #F4B6B6;
+}
+.resident-route .inventory-group-card.is-unexpired .households-table tbody tr,
+.resident-route .inventory-group-card.is-unexpired .households-table tbody tr td,
+.resident-route .inventory-group-card.is-unexpired .inventory-mobile-card {
+  background: #A8DCC4;
+}
+.resident-route .inventory-group-card .households-table tbody tr td {
+  color: #1F2D28;
+}
+
+/* ---------- Medical Stock Directory: colour the column header row only, data rows stay plain ---------- */
+.resident-route .inventory-group-card.is-expired .households-table tbody tr,
+.resident-route .inventory-group-card.is-expired .households-table tbody tr td,
+.resident-route .inventory-group-card.is-expired .inventory-mobile-card,
+.resident-route .inventory-group-card.is-unexpired .households-table tbody tr,
+.resident-route .inventory-group-card.is-unexpired .households-table tbody tr td,
+.resident-route .inventory-group-card.is-unexpired .inventory-mobile-card {
+  background: transparent;
+}
+.resident-route .inventory-group-card.is-expired .households-table thead th {
+  background: #F4B6B6;
+  color: #1F2D28;
+}
+.resident-route .inventory-group-card.is-unexpired .households-table thead th {
+  background: #A8DCC4;
+  color: #1F2D28;
+}
+
+/* ---------- Medical Stock Directory: item count pill on the right of each container title ---------- */
+.resident-route .inventory-group-title {
+  position: relative;
+}
+.resident-route .inventory-group-title span {
+  position: absolute;
+  right: 0.35rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* ---------- Medical Stock Directory: remove the divider above the Expired container ---------- */
+.resident-route .inventory-filter {
+  border-bottom: 0 !important;
+  border-top: 0 !important;
+}
+.resident-route .inventory-filter + * {
+  border-top: 0 !important;
+}
+
+/* ---------- Medical Stock Directory: remove the divider above the Expired container ---------- */
+.resident-route .inventory-filter {
+  border-bottom: 0 !important;
+  border-top: 0 !important;
+}
+.resident-route .inventory-filter + * {
+  border-top: 0 !important;
+}
+

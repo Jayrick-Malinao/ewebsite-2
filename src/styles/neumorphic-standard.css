@@ -1,0 +1,327 @@
+/* =========================================================
+   STANDARD FEATURE THEME (reference: User Management page)
+   Applies to every page rendered inside .resident-route.
+   ========================================================= */
+
+.resident-route {
+  --std-page: #E6EEEA;
+  --std-text: #1F2D28;
+  --std-muted: #40584E;
+  --std-primary: #168B70;
+  --std-primary-hover: #0F6F5A;
+  --std-primary-pressed: #0C5C4B;
+  --std-raised: 9px 9px 20px rgba(163, 177, 171, 0.50), -9px -9px 20px rgba(255, 255, 255, 0.90);
+  --std-raised-sm: 5px 5px 12px rgba(163, 177, 171, 0.50), -5px -5px 12px rgba(255, 255, 255, 0.90);
+  --std-inset: inset 4px 4px 8px rgba(163, 177, 171, 0.45), inset -4px -4px 8px rgba(255, 255, 255, 0.85);
+  --std-floating: 14px 14px 28px rgba(163, 177, 171, 0.55), -12px -12px 26px rgba(255, 255, 255, 0.92);
+  min-height: 100vh;
+  background: var(--std-page);
+  color: var(--std-text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.resident-route :is(button, input, select, textarea) {
+  font-family: inherit;
+}
+
+/* Surfaces */
+.resident-route :is(
+  .resident-directory-card, .resident-form-card, .resident-details-card, .resident-summary-card,
+  .resident-search-card, .resident-empty-state, .resident-profile-summary, .resident-mobile-card,
+  .households-search, .households-mobile-card, .ui-card, .ui-table, .ui-dialog
+) {
+  background: var(--std-page);
+  border: 1px solid transparent;
+  border-radius: 20px;
+  box-shadow: var(--std-floating);
+  color: var(--std-text);
+}
+
+.resident-route :is(.resident-directory-heading, .resident-form-card__heading, .resident-details-card > header) {
+  border-bottom: 1px solid rgba(163, 177, 171, 0.30);
+}
+
+/* Icon tiles */
+.resident-route :is(
+  .resident-directory-icon, .households-icon, .resident-form-card__heading > span,
+  .resident-summary-card > span, .resident-empty-state > span, .resident-profile-identity > span,
+  .resident-details-card > header > span:first-child, .resident-mobile-avatar, .resident-table-person > span
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--std-page);
+  box-shadow: var(--std-raised-sm);
+  color: var(--std-primary-hover);
+}
+
+/* Headings and text */
+.resident-route :is(h1, h2, h3) {
+  color: var(--std-text);
+  letter-spacing: -0.01em;
+}
+
+.resident-route .resident-page-heading h2,
+.resident-route .resident-profile-heading h2 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 800;
+}
+
+.resident-route .resident-page-heading > div > p,
+.resident-route .resident-profile-heading > div > p {
+  color: var(--std-muted);
+}
+
+.resident-route h3 {
+  font-weight: 800;
+}
+
+.resident-route .resident-summary-card strong {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+/* Buttons */
+.resident-route :is(.resident-button, .ui-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--std-page);
+  color: var(--std-primary-hover);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--std-raised-sm);
+  transition: box-shadow 0.18s ease, transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.resident-route :is(.resident-button, .ui-button):hover {
+  transform: translateY(-1px);
+}
+
+.resident-route :is(.resident-button, .ui-button):active {
+  transform: translateY(0);
+  box-shadow: var(--std-inset);
+}
+
+.resident-route :is(.resident-button, .ui-button):disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.resident-route :is(.resident-button--primary, .ui-button--primary) {
+  background: var(--std-primary);
+  color: #000000;
+}
+
+.resident-route :is(.resident-button--primary, .ui-button--primary):hover {
+  background: var(--std-primary-hover);
+  color: #FFFFFF;
+}
+
+.resident-route :is(.resident-button--primary, .ui-button--primary):active {
+  background: var(--std-primary-pressed);
+}
+
+.resident-route :is(.ui-button--danger) {
+  background: #B42323;
+  color: #FFFFFF;
+}
+
+/* Inputs */
+.resident-route :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  min-height: 44px;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--std-page);
+  box-shadow: var(--std-inset);
+  color: var(--std-text);
+  font: inherit;
+  min-width: 0;
+}
+
+.resident-route input::placeholder,
+.resident-route textarea::placeholder {
+  color: #6D817A;
+  opacity: 1;
+}
+
+.resident-route :is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid rgba(22, 139, 112, 0.45);
+  outline-offset: 2px;
+}
+
+.resident-route .resident-field-error {
+  color: #B42323;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Status, badges, counts */
+.resident-route .resident-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--std-page);
+  box-shadow: var(--std-inset);
+  color: var(--std-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.resident-route .resident-status i {
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.resident-route .resident-status.is-active {
+  color: var(--std-primary-hover);
+}
+
+.resident-route :is(.resident-profile-badge, .households-count, .ui-badge) {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--std-page);
+  box-shadow: var(--std-raised-sm);
+  color: var(--std-primary-hover);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Alerts */
+.resident-route .resident-alert {
+  padding: 0.8rem 1rem;
+  border-radius: 14px;
+  background: var(--std-page);
+  box-shadow: var(--std-inset);
+  font-weight: 600;
+}
+
+.resident-route .resident-alert--error { color: #B42323; }
+.resident-route .resident-alert--success { color: var(--std-primary-hover); }
+
+/* Tables */
+.resident-route :is(.resident-table, .households-table, .ui-table table) {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.resident-route :is(.resident-table, .households-table) th {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid rgba(163, 177, 171, 0.35);
+  background: var(--std-page);
+  color: var(--std-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.resident-route :is(.resident-table, .households-table) td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid rgba(163, 177, 171, 0.25);
+  color: var(--std-text);
+}
+
+.resident-route :is(.resident-table, .households-table) tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Row and card menus */
+.resident-route :is(.household-actions summary, .resident-table-actions summary, .visit-actions summary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--std-page);
+  box-shadow: var(--std-raised-sm);
+  color: var(--std-muted);
+  cursor: pointer;
+  list-style: none;
+}
+
+.resident-route :is(.household-actions summary, .resident-table-actions summary, .visit-actions summary)::-webkit-details-marker {
+  display: none;
+}
+
+.resident-route :is(.household-actions, .resident-table-actions details, .visit-actions) {
+  position: relative;
+}
+
+.resident-route :is(.household-actions-menu, .resident-actions-menu, .visit-actions > div) {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+  padding: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: var(--std-page);
+  box-shadow: var(--std-floating);
+}
+
+.resident-route :is(.household-actions-menu, .resident-actions-menu, .visit-actions > div) > a,
+.resident-route :is(.household-actions-menu, .resident-actions-menu, .visit-actions > div) > button {
+  display: block;
+  padding: 0.6rem 0.8rem;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--std-text);
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.resident-route :is(.household-actions-menu, .resident-actions-menu, .visit-actions > div) > a:hover,
+.resident-route :is(.household-actions-menu, .resident-actions-menu, .visit-actions > div) > button:hover {
+  box-shadow: var(--std-inset);
+}
+
+/* Pagination */
+.resident-route .resident-pagination a {
+  padding: 0.5rem 0.9rem;
+  border-radius: 12px;
+  background: var(--std-page);
+  box-shadow: var(--std-raised-sm);
+  color: var(--std-primary-hover);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.resident-route .resident-pagination .is-disabled {
+  opacity: 0.5;
+  box-shadow: none;
+}
+
+/* Container outline, matching the dashboard cards */
+.resident-route :is(
+  .resident-directory-card, .resident-form-card, .resident-details-card,
+  .resident-search-card, .resident-summary-card, .resident-empty-state,
+  .resident-profile-summary, .resident-mobile-card, .households-search,
+  .households-mobile-card, .ui-card, .ui-table, .ui-dialog
+) {
+  border: 1px solid rgba(143, 163, 155, 0.55);
+}

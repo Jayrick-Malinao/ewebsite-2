@@ -1,0 +1,49 @@
+.program-empty {
+  padding: 3rem 1rem;
+  color: #6d817a;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.program-immunization-tools .households-search {
+  margin-bottom: 0;
+  padding: 1rem;
+}
+
+.program-immunization-tools .households-search-form {
+  margin-top: 0.6rem;
+}
+
+.program-immunization-summary {
+  justify-content: space-between;
+}
+
+.program-immunization .users-person > span {
+  border-radius: 50%;
+  background: #dcefe6;
+  color: #0f6f5a;
+}
+
+.program-immunization-status {
+  color: #0f6f5a;
+  font-weight: 700;
+}
+
+.program-immunization-status.is-inactive {
+  color: #6d817a;
+}
+
+.program-hint {
+  margin-top: 1.5rem;
+  border: 1px solid #ead8b9;
+  border-radius: 1.25rem;
+  background: #f8f0df;
+  padding: 1.1rem 1.3rem;
+  color: #8a6a28;
+  font-size: 0.8rem;
+}
+
+.program-hint p {
+  margin: 0.4rem 0 0;
+  line-height: 1.5;
+}

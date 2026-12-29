@@ -1,0 +1,2833 @@
+/* =========================================================
+   TYPOGRAPHY AND CONTAINERS (reference: Administrator Dashboard)
+   Font, sizes, and container outline taken from the dashboard code.
+   ========================================================= */
+
+.resident-route,
+.dash-root {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Container outline, same token as the dashboard cards */
+.resident-route :is(
+  .resident-directory-card, .resident-form-card, .resident-details-card,
+  .resident-search-card, .resident-summary-card, .resident-empty-state,
+  .resident-profile-summary, .resident-mobile-card, .households-search,
+  .households-mobile-card, .ui-card, .ui-table, .ui-dialog
+) {
+  border: 1px solid var(--neo-border, #71867d);
+}
+
+/* Page heading */
+.resident-route .resident-page-heading h2 {
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  font-weight: 700;
+}
+
+.resident-route .resident-page-heading > div > p {
+  font-size: 0.82rem;
+}
+
+/* Card titles: 16px */
+.resident-route h3 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* Stat values: 24px */
+.resident-route .resident-summary-card strong {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* Buttons */
+.resident-route :is(.resident-button, .ui-button) {
+  font-size: 0.875rem;
+}
+
+/* Table headers: uppercase, about 11px */
+.resident-route :is(.resident-table, .households-table) th {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.resident-route :is(.resident-table, .households-table) td {
+  font-size: 0.875rem;
+}
+
+/* Container outline for every feature card, by class pattern.
+   "__" excludes inner parts (card__heading, card__body). */
+.resident-route :is(
+  [class$="-card"]:not([class*="__"]),
+  .households-search,
+  .resident-profile-summary,
+  .resident-empty-state,
+  .resident-details-items,
+  .resident-profile-stat-grid
+) {
+  border: 1px solid var(--neo-border, #71867d);
+}
+
+/* One radius for every feature container, from the dashboard card token.
+   Loaded last, so it overrides the per-feature radii in residents.css,
+   households.css, and users.css. */
+.resident-route :is(
+  [class$="-card"]:not([class*="__"]),
+  .households-search,
+  .resident-profile-summary,
+  .resident-empty-state,
+  .resident-details-items,
+  .resident-profile-stat-grid,
+  .resident-table-scroll,
+  .households-table-scroll,
+  .users-table-scroll
+) {
+  border-radius: var(--neo-radius-card, 16px);
+}
+
+/* ---------- Analytics, Reports, Notifications, Schedules join the standard ---------- */
+
+/* Outline and one radius (dashboard card token) for every container.
+   Gradients are kept on purpose. Inset rows and empty states keep their own radius. */
+:is(.resident-route, .analytics-route) :is(
+  [class$="-card"]:not([class*="__"]),
+  .analytics-footer,
+  .analytics-low-stock,
+  .analytics-date-card,
+  .analytics-senior-card,
+  .notification-summary article,
+  .schedule-dialog,
+  .notification-bell-panel
+) {
+  border: 1px solid var(--neo-border, #71867d);
+  border-radius: var(--neo-radius-card, 16px);
+}
+
+/* Font floor: no label, caption, or badge below 12px */
+:is(.resident-route, .analytics-route) :is(
+  .analytics-topbar > div:first-child p,
+  .analytics-user-copy span,
+  .analytics-page-heading > div > p,
+  .analytics-summary-card p,
+  .analytics-senior-card > p,
+  .analytics-card-heading p,
+  .analytics-section-heading p,
+  .analytics-legend-value,
+  .analytics-date-card strong,
+  .analytics-date-card small,
+  .analytics-event > div > span,
+  .analytics-event small,
+  .analytics-program-card > span,
+  .analytics-low-stock span,
+  .analytics-footer > span,
+  .notification-summary h3,
+  .notification-showing,
+  .notification-actions time,
+  .notification-already-read,
+  .notification-badge,
+  .notification-extra dt,
+  .notification-actions button,
+  .notification-view summary,
+  .schedule-weekdays,
+  .schedule-day,
+  .schedule-day small,
+  .schedule-event,
+  .schedule-dialog dt
+) {
+  font-size: 0.75rem;
+}
+
+/* ---------- Household record containers match the standard ---------- */
+.resident-route :is(
+  .household-detail-card,
+  .household-detail-expand
+) {
+  border: 1px solid var(--neo-border, #71867d);
+  border-radius: var(--neo-radius-card, 16px);
+}
+
+/* ---------- Analytics, Reports, Notifications, Schedules join the standard ---------- */
+
+/* Outline and one radius (dashboard card token) for every container.
+   Gradients are kept on purpose. Inset rows and empty states keep their own radius. */
+:is(.resident-route, .analytics-route) :is(
+  [class$="-card"]:not([class*="__"]),
+  .analytics-footer,
+  .analytics-low-stock,
+  .analytics-date-card,
+  .analytics-senior-card,
+  .notification-summary article,
+  .schedule-dialog,
+  .notification-bell-panel
+) {
+  border: 1px solid var(--neo-border, #71867d);
+  border-radius: var(--neo-radius-card, 16px);
+}
+
+/* Font floor: no label, caption, or badge below 12px */
+:is(.resident-route, .analytics-route) :is(
+  .analytics-topbar > div:first-child p,
+  .analytics-user-copy span,
+  .analytics-page-heading > div > p,
+  .analytics-summary-card p,
+  .analytics-senior-card > p,
+  .analytics-card-heading p,
+  .analytics-section-heading p,
+  .analytics-legend-value,
+  .analytics-date-card strong,
+  .analytics-date-card small,
+  .analytics-event > div > span,
+  .analytics-event small,
+  .analytics-program-card > span,
+  .analytics-low-stock span,
+  .analytics-footer > span,
+  .notification-summary h3,
+  .notification-showing,
+  .notification-actions time,
+  .notification-already-read,
+  .notification-badge,
+  .notification-extra dt,
+  .notification-actions button,
+  .notification-view summary,
+  .schedule-weekdays,
+  .schedule-day,
+  .schedule-day small,
+  .schedule-event,
+  .schedule-dialog dt
+) {
+  font-size: 0.75rem;
+}
+
+/* ---------- Users: Staff Accounts container matches the standard ---------- */
+.users-route :is(
+  .households-directory,
+  .users-table-scroll,
+  .users-mobile-list
+) {
+  border: 1px solid var(--neo-border, #71867d);
+  border-radius: var(--neo-radius-card, 16px);
+}
+
+/* ---------- Households: records container and table match the standard ---------- */
+
+/* Outline and radius on the records card (the search card already has them) */
+.resident-route :is(.households-directory, .households-search) {
+  border: 1px solid var(--neo-border, #71867d);
+  border-radius: var(--neo-radius-card, 16px);
+}
+
+/* One clean table band: no raised cell boxes, hairline row dividers */
+.resident-route .households-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.resident-route :is(.households-table th, .households-table td) {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  vertical-align: middle;
+  padding: 0.9rem 1rem;
+}
+
+.resident-route .households-table th {
+  border-bottom: 1px solid rgba(163, 177, 171, 0.35);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+  color: #40584E;
+}
+
+.resident-route .households-table td {
+  border-bottom: 1px solid rgba(163, 177, 171, 0.25);
+  font-size: 0.875rem;
+}
+
+.resident-route .households-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ---------- Household records rows match the Health Visits table ---------- */
+.resident-route .households-table tbody td {
+  padding: 1.1rem 1rem;
+  vertical-align: middle;
+}
+
+.resident-route .households-table tbody td small {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  color: #40584E;
+}
+
+.resident-route .households-table tbody td:last-child {
+  width: 1%;
+  white-space: nowrap;
+}
+
+/* ---------- Household Records heading sits above the card ---------- */
+.resident-route .households-records-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+/* ---------- Household table header matches the other tables ---------- */
+/* Higher specificity, so it wins over households.css, which loads later */
+.resident-route.households-route .households-table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.resident-route.households-route .households-table thead tr {
+  background: transparent;
+  box-shadow: none;
+}
+
+.resident-route.households-route .households-table thead th {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-bottom: 1px solid rgba(163, 177, 171, 0.35);
+  border-radius: 0;
+  padding: 0.9rem 1rem;
+  color: #40584E;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+/* ---------- Household table: header border and centered information ---------- */
+.resident-route.households-route .households-table thead th {
+  border-top: 1px solid var(--neo-border, #71867d);
+  border-bottom: 1px solid var(--neo-border, #71867d);
+  text-align: center;
+}
+
+.resident-route.households-route .households-table tbody td {
+  text-align: center;
+}
+
+/* Keep the Household ID column left-aligned: its icon and two lines need the left edge */
+.resident-route.households-route .households-table :is(th:first-child, td:first-child) {
+  text-align: left;
+}
+
+/* ---------- Sidebar sections: titles and links align inside each card ---------- */
+.dash-root .dash-nav .dash-section {
+  padding: 0.75rem;
+}
+
+.dash-root .dash-nav .dash-section-title {
+  margin: 0 0 0.5rem;
+  padding-left: 0.5rem;
+  text-align: left;
+}
+
+.dash-root .dash-nav .dash-section .dash-link {
+  margin: 0;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  justify-content: flex-start;
+  border-radius: 12px;
+}
+
+/* ---------- Household records: visible row border lines like the other tables ---------- */
+.resident-route.households-route .households-table tbody td {
+  border-top: 0;
+  border-bottom: 1px solid var(--neo-border, #71867d);
+}
+
+.resident-route.households-route .households-table tbody tr:last-child td {
+  border-bottom: 1px solid var(--neo-border, #71867d);
+}
+
+/* ---------- Household Records card: same dark outline as the Search card ---------- */
+.resident-route.households-route :is(.households-directory, .households-search) {
+  border: 1px solid var(--neo-border, #71867d) !important;
+  border-radius: var(--neo-radius-card, 16px) !important;
+}
+
+/* ---------- Household buttons match the Users buttons ---------- */
+.resident-route.households-route .resident-button--primary {
+  min-height: 44px;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid #0C5C4B;
+  border-radius: 12px;
+  background: #168B70;
+  color: #000000;
+  font-size: 0.875rem;
+  font-weight: 700;
+  box-shadow: var(--neo-raised, 6px 6px 14px #bdcec5, -6px -6px 14px #f7fffb);
+}
+
+.resident-route.households-route .resident-button--primary:hover {
+  background: #0F6F5A;
+  color: #FFFFFF;
+}
+
+.resident-route.households-route .resident-button--primary:active {
+  background: #0C5C4B;
+  box-shadow: var(--neo-inset, inset 4px 4px 10px #bdcec5, inset -4px -4px 10px #f7fffb);
+}
+
+.resident-route.households-route .resident-button--secondary {
+  min-height: 44px;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--neo-border, #71867d);
+  border-radius: 12px;
+  background: var(--neo-surface, #E6EEEA);
+  color: #0F6F5A;
+  font-size: 0.875rem;
+  font-weight: 700;
+  box-shadow: var(--neo-raised, 6px 6px 14px #bdcec5, -6px -6px 14px #f7fffb);
+}
+
+/* ---------- Add Household button matches the Users "Add Staff Account" button ---------- */
+.resident-route.households-route .resident-page-heading .resident-button--primary {
+  min-height: 48px;
+  padding: 0.8rem 1.5rem;
+  color: #FFFFFF;
+  font-size: 0.95rem;
+}
+
+/* ---------- Household primary buttons: solid teal, higher specificity than households.css ---------- */
+.resident-route.households-route .resident-page-heading .resident-button--primary {
+  min-height: 48px;
+  padding: 0.8rem 1.5rem;
+  border: 1px solid #0C5C4B;
+  border-radius: 12px;
+  background: #168B70;
+  color: #FFFFFF;
+  font-size: 0.95rem;
+  font-weight: 700;
+  box-shadow: 6px 6px 14px #bdcec5, -6px -6px 14px #f7fffb;
+}
+
+.resident-route.households-route .resident-page-heading .resident-button--primary:hover {
+  background: #0F6F5A;
+  color: #FFFFFF;
+}
+
+.resident-route.households-route .households-search-form .resident-button--primary {
+  min-height: 44px;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid #0C5C4B;
+  border-radius: 12px;
+  background: #168B70;
+  color: #000000;
+  font-size: 0.875rem;
+  font-weight: 700;
+  box-shadow: 6px 6px 14px #bdcec5, -6px -6px 14px #f7fffb;
+}
+
+.resident-route.households-route .households-search-form .resident-button--primary:hover {
+  background: #0F6F5A;
+  color: #FFFFFF;
+}
+
+/* ---------- Field labels and values align in every container ---------- */
+
+/* Label and value pairs (dt + dd) in detail cards, notification details, and schedule dialogs */
+.resident-route :is(dl > div, .resident-details-items > div, .resident-detail-item) {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 11rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 0.75rem;
+}
+
+.resident-route :is(dl > div) dt,
+.resident-route :is(.resident-details-items > div) dt {
+  margin: 0;
+  color: #40584E;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.resident-route :is(dl > div) dd,
+.resident-route :is(.resident-details-items > div) dd {
+  margin: 0;
+  color: #1F2D28;
+  font-size: 0.875rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+/* Mobile cards: "Label: value" lines use the same two-column grid */
+.resident-route :is(.households-mobile-card, .resident-mobile-card, .users-mobile-card) > p {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 8.5rem) minmax(0, 1fr);
+  gap: 0.5rem;
+  margin: 0.4rem 0 0;
+  font-size: 0.875rem;
+}
+
+.resident-route :is(.households-mobile-card, .resident-mobile-card, .users-mobile-card) > p > b {
+  color: #40584E;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Phone width: stack the label above its value */
+@media (max-width: 480px) {
+  .resident-route :is(dl > div, .resident-details-items > div, .resident-detail-item) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+
+  .resident-route :is(.households-mobile-card, .resident-mobile-card, .users-mobile-card) > p {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+}
+
+/* ---------- Field labels and values centered in every container ---------- */
+.resident-route :is(dl > div, .resident-details-items > div, .resident-detail-item) {
+  justify-items: center;
+  text-align: center;
+}
+
+.resident-route :is(dl > div, .resident-details-items > div) dt,
+.resident-route :is(dl > div, .resident-details-items > div) dd {
+  text-align: center;
+  width: 100%;
+}
+
+.resident-route :is(.households-mobile-card, .resident-mobile-card, .users-mobile-card) > p {
+  justify-items: center;
+  text-align: center;
+}
+
+.resident-route :is(.households-mobile-card, .resident-mobile-card, .users-mobile-card) > p > b {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+/* ---------- Users table: header labels line up with their data ---------- */
+.resident-route.users-route :is(.users-table th, .users-table td) {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.resident-route.users-route .users-table thead th {
+  white-space: nowrap;
+}
+
+/* ---------- Action menus show in full (desktop) ---------- */
+@media (min-width: 1024px) {
+  .resident-route.users-route :is(.users-table-scroll, .households-directory, .resident-directory-card) {
+    overflow: visible;
+  }
+
+  .resident-route.households-route :is(.households-table-scroll, .households-directory) {
+    overflow: visible;
+  }
+}
+
+.resident-route details {
+  position: relative;
+}
+
+.resident-route :is(.household-actions-menu, .resident-actions-menu, .resident-table-actions details > div) {
+  z-index: 50;
+}
+
+/* ---------- Users table: header labels line up with their data (forced) ---------- */
+.resident-route.users-route .users-table th,
+.resident-route.users-route .users-table td {
+  padding: 0.9rem 1rem !important;
+  text-align: left !important;
+  vertical-align: middle !important;
+}
+
+.resident-route.users-route .users-table thead th {
+  white-space: nowrap !important;
+}
+
+/* ---------- Action menus show in full (desktop) ---------- */
+@media (min-width: 1024px) {
+  .resident-route.users-route .users-table-scroll,
+  .resident-route.users-route .households-directory,
+  .resident-route.users-route .resident-directory-card {
+    overflow: visible !important;
+  }
+}
+
+.resident-route.users-route details {
+  position: relative;
+}
+
+.resident-route.users-route :is(.resident-actions-menu, .household-actions-menu, details > div) {
+  z-index: 50;
+}
+
+/* ---------- Name suggestion dropdown (Users search) ---------- */
+.resident-route.users-route .staff-suggest-wrap {
+  position: relative;
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.resident-route.users-route .staff-suggest {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  max-height: 16rem;
+  margin: 0;
+  padding: 0.5rem;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--neo-border, #71867d);
+  border-radius: var(--neo-radius-card, 16px);
+  background: var(--neo-surface, #E6EEEA);
+  box-shadow: var(--neo-floating, 8px 8px 16px #bdcec5, -8px -8px 16px #f7fffb);
+}
+
+.resident-route.users-route .staff-suggest li button {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #1F2D28;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.resident-route.users-route .staff-suggest li[aria-selected="true"] button,
+.resident-route.users-route .staff-suggest li button:hover {
+  background: var(--neo-surface, #E6EEEA);
+  box-shadow: var(--neo-inset, inset 4px 4px 10px #bdcec5, inset -4px -4px 10px #f7fffb);
+  color: #0F6F5A;
+}
+
+.resident-route.users-route .staff-suggest-empty {
+  padding: 0.6rem 0.8rem;
+  color: #40584E;
+  font-size: 0.8rem;
+}
+
+/* ---------- Staff table: headers sit over their content ---------- */
+.resident-route.users-route .users-table :is(th, td):nth-child(n+2) {
+  text-align: center !important;
+}
+
+.resident-route.users-route .users-table :is(th, td):first-child {
+  text-align: left !important;
+}
+
+/* ---------- Users search row: the search box fills the row, buttons sit at the right ---------- */
+.resident-route.users-route .households-search-form {
+  display: flex !important;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.resident-route.users-route .staff-suggest-wrap {
+  flex: 1 1 auto !important;
+  width: auto;
+  min-width: 0;
+}
+
+.resident-route.users-route .staff-suggest-wrap > input {
+  width: 100%;
+  min-width: 0;
+}
+
+.resident-route.users-route .households-search-form > .resident-button,
+.resident-route.users-route .households-search-form > details {
+  flex: 0 0 auto;
+}
+
+.resident-route.users-route details.users-filter {
+  position: relative;
+}
+
+/* ---------- STAFF header lines up with the avatar and name ---------- */
+.resident-route.users-route .users-table :is(th, td):first-child {
+  padding-left: 1.5rem !important;
+  text-align: left !important;
+}
+
+/* ---------- STAFF header moved to the marked spot (header only; the avatar and name stay put) ---------- */
+.resident-route.users-route .users-table thead th:first-child {
+  padding-left: 6.5rem !important;
+}
+
+/* ---------- Staff Accounts: one outline around the whole container, same radius as the others ---------- */
+.resident-route.users-route .households-directory {
+  border: 1px solid var(--neo-border, #71867d) !important;
+  border-radius: var(--neo-radius-card, 16px) !important;
+}
+
+/* The table and mobile list sit inside the card, so they drop their own box */
+.resident-route.users-route :is(.users-table-scroll, .users-mobile-list) {
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* ---------- Staff menu opens inside the card's outline ---------- */
+/* While a row's ⋮ menu is open, the card gets room below the table so the whole menu stays in the rectangle */
+.resident-route.users-route .households-directory:has(details[open]) {
+  padding-bottom: 10rem;
+}
+
+.resident-route.users-route .households-directory details[open] > div {
+  position: absolute;
+  z-index: 50;
+}
+
+/* ---------- Fix: search row fills the card's content area without overflowing its padding ---------- */
+.resident-route.users-route .households-search-form {
+  width: auto !important;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.resident-route.users-route .households-search,
+.resident-route.users-route .households-directory {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+/* ---------- Staff ⋮ menu: the Staff Accounts card grows to hold the open menu ---------- */
+.resident-route.users-route .households-directory:has(.visit-actions[open]),
+.resident-route.users-route .households-directory:has(details[open]) {
+  padding-bottom: 11rem !important;
+  overflow: visible !important;
+}
+
+.resident-route.users-route .users-table-scroll,
+.resident-route.users-route .users-table tbody,
+.resident-route.users-route .users-table tbody td {
+  overflow: visible !important;
+}
+
+.resident-route.users-route .visit-actions[open] > div {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 60;
+}
+
+/* ---------- Staff ⋮ menu opens to the left of the button, level with the row ---------- */
+.resident-route.users-route .households-directory:has(.visit-actions[open]),
+.resident-route.users-route .households-directory:has(details[open]) {
+  padding-bottom: 1.5rem !important;
+}
+
+.resident-route.users-route .visit-actions[open] > div {
+  top: 0 !important;
+  right: calc(100% + 0.5rem) !important;
+  left: auto !important;
+  z-index: 60;
+}
+
+
+
+/* ---------- Staff ⋮ menu: a little further left so it shows in full ---------- */
+.resident-route.users-route .visit-actions[open] > div {
+  right: calc(100% + 1.5rem) !important;
+}
+
+/* ---------- Staff ⋮ menu rises beside the row and stays inside the card ---------- */
+.resident-route.users-route .visit-actions[open] > div {
+  top: auto !important;
+  bottom: 0 !important;
+  right: calc(100% + 1.5rem) !important;
+}
+
+/* ---------- Households: same behavior as the Users page ---------- */
+
+/* Search row: box fills the row, buttons at the right edge */
+.resident-route.households-route .households-search-form {
+  display: flex !important;
+  align-items: center;
+  gap: 0.75rem;
+  width: auto !important;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.resident-route.households-route .households-search-form > input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.resident-route.households-route .households-search-form > .resident-button,
+.resident-route.households-route .households-search-form > details {
+  flex: 0 0 auto;
+}
+
+/* Table header and body: text sits over its column */
+.resident-route.households-route .households-table :is(th, td):first-child {
+  text-align: left !important;
+  padding-left: 1.5rem !important;
+}
+
+.resident-route.households-route .households-table :is(th, td):nth-child(n+2) {
+  text-align: center !important;
+}
+
+/* ⋮ menu: opens to the left of the button, rises beside the row, stays inside the card */
+.resident-route.households-route .households-directory:has(details.household-actions[open]) {
+  padding-bottom: 1.5rem !important;
+  overflow: visible !important;
+}
+
+.resident-route.households-route .households-table-scroll,
+.resident-route.households-route .households-table tbody,
+.resident-route.households-route .households-table tbody td {
+  overflow: visible !important;
+}
+
+.resident-route.households-route details.household-actions {
+  position: relative;
+}
+
+.resident-route.households-route details.household-actions[open] > .household-actions-menu {
+  position: absolute;
+  top: auto !important;
+  bottom: 0 !important;
+  left: auto !important;
+  right: calc(100% + 1.5rem) !important;
+  z-index: 60;
+}
+
+/* ---------- Households name suggestions: same look as Users ---------- */
+.resident-route.households-route .staff-suggest-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.resident-route.households-route .staff-suggest-wrap > input {
+  width: 100%;
+  min-width: 0;
+}
+
+.resident-route.households-route .staff-suggest {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  max-height: 16rem;
+  margin: 0;
+  padding: 0.5rem;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--neo-border, #71867d);
+  border-radius: var(--neo-radius-card, 16px);
+  background: var(--neo-surface, #E6EEEA);
+  box-shadow: var(--neo-floating, 8px 8px 16px #bdcec5, -8px -8px 16px #f7fffb);
+}
+
+.resident-route.households-route .staff-suggest li button {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #1F2D28;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.resident-route.households-route .staff-suggest li[aria-selected="true"] button,
+.resident-route.households-route .staff-suggest li button:hover {
+  background: var(--neo-surface, #E6EEEA);
+  box-shadow: var(--neo-inset, inset 4px 4px 10px #bdcec5, inset -4px -4px 10px #f7fffb);
+  color: #0F6F5A;
+}
+
+.resident-route.households-route .staff-suggest-empty {
+  padding: 0.6rem 0.8rem;
+  color: #40584E;
+  font-size: 0.8rem;
+}
+
+
+
+.resident-route a[href="/residents/create"].resident-button--primary:hover {
+  color: #FFFFFF !important;
+}
+
+/* ---------- All primary buttons: black text at rest, white on hover ---------- */
+.resident-route .resident-button--primary,
+.resident-route .ui-button--primary,
+.dash-root .ui-button--primary {
+  color: #000000 !important;
+}
+
+.resident-route .resident-button--primary:hover,
+.resident-route .ui-button--primary:hover,
+.dash-root .ui-button--primary:hover {
+  color: #FFFFFF !important;
+}
+
+/* ---------- Residents: same table, header, menu, and search behavior as Households ---------- */
+
+/* Table: one header band, column alignment, hairline row lines */
+.resident-route .resident-table thead tr {
+  background: transparent;
+  box-shadow: none;
+}
+
+.resident-route .resident-table thead th {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-top: 1px solid var(--neo-border, #71867d);
+  border-bottom: 1px solid var(--neo-border, #71867d);
+  border-radius: 0;
+  padding: 0.9rem 1rem;
+  color: #40584E;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.resident-route .resident-table :is(th, td):first-child {
+  text-align: left !important;
+  padding-left: 1.5rem !important;
+}
+
+.resident-route .resident-table :is(th, td):nth-child(n+2) {
+  text-align: center !important;
+}
+
+.resident-route .resident-table tbody td {
+  border-top: 0;
+  border-bottom: 1px solid var(--neo-border, #71867d);
+  padding: 1.1rem 1rem;
+  vertical-align: middle;
+}
+
+.resident-route .resident-table tbody tr:last-child td {
+  border-bottom: 1px solid var(--neo-border, #71867d);
+}
+
+/* ⋮ menu: opens to the left of the button, rises beside the row, stays inside the card */
+.resident-route .resident-directory-card:has(details[open]) {
+  padding-bottom: 1.5rem !important;
+  overflow: visible !important;
+}
+
+.resident-route :is(.resident-table-scroll, .resident-table, .resident-table tbody, .resident-table tbody td) {
+  overflow: visible !important;
+}
+
+.resident-route details.resident-table-actions {
+  position: relative;
+}
+
+.resident-route details.resident-table-actions[open] > .resident-actions-menu {
+  position: absolute;
+  top: auto !important;
+  bottom: 0 !important;
+  left: auto !important;
+  right: calc(100% + 1.5rem) !important;
+  z-index: 60;
+}
+
+/* Search row: box fills the row, buttons at the right edge */
+.resident-route :is(.resident-search-form, .households-search-form) {
+  display: flex !important;
+  align-items: center;
+  gap: 0.75rem;
+  width: auto !important;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.resident-route :is(.resident-search-form, .households-search-form) > input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* ---------- Residents buttons: same design as the Users page ---------- */
+
+/* ⋮ button: round, raised, shows ⋮ instead of ••• */
+.resident-route .resident-table-actions summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: var(--neo-surface, #E6EEEA);
+  box-shadow: var(--neo-raised, 6px 6px 14px #bdcec5, -6px -6px 14px #f7fffb);
+  color: transparent;
+  font-size: 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.resident-route .resident-table-actions summary::-webkit-details-marker {
+  display: none;
+}
+
+.resident-route .resident-table-actions summary::before {
+  content: "⋮";
+  color: #40584E;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.resident-route .resident-table-actions summary:active {
+  box-shadow: var(--neo-inset, inset 4px 4px 10px #bdcec5, inset -4px -4px 10px #f7fffb);
+}
+
+/* Search, Clear, and Add buttons */
+.resident-route .resident-search-card .resident-button,
+.resident-route a.resident-button--primary,
+.resident-route button.resident-button--primary {
+  min-height: 44px;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid #0C5C4B;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.resident-route .resident-search-card .resident-button--secondary,
+.resident-route a.resident-button--secondary {
+  border: 1px solid var(--neo-border, #71867d);
+  background: var(--neo-surface, #E6EEEA);
+  color: #0F6F5A;
+  box-shadow: var(--neo-raised, 6px 6px 14px #bdcec5, -6px -6px 14px #f7fffb);
+}
+
+/* ---------- Residents search bar: same update as Users ---------- */
+.resident-route .resident-search-card {
+  display: flex !important;
+  align-items: center;
+  gap: 0.75rem;
+  width: auto !important;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.resident-route .resident-search-card .staff-suggest-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.resident-route .resident-search-card .staff-suggest-wrap > input {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ---------- Residents table: move the name block so it lines up with the "Resident" header ---------- */
+.resident-route {
+  --resident-name-offset: 1.5rem;
+}
+
+.resident-route .resident-table thead th:first-child {
+  padding-left: var(--resident-name-offset) !important;
+}
+
+.resident-route .resident-table tbody td:first-child .resident-table-person {
+  margin-left: var(--resident-name-offset);
+}
+
+/* ---------- Residents table: move the "Resident" header label to line up with the name text ---------- */
+.resident-route {
+  --resident-header-offset: 6.5rem;
+}
+
+.resident-route .resident-table thead th:first-child {
+  padding-left: var(--resident-header-offset) !important;
+  text-align: left !important;
+}
+
+/* ---------- Every ⋮ menu button: same round, raised style as the Users page ---------- */
+details.visit-actions > summary,
+details.household-actions > summary,
+.resident-table-actions > details > summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: var(--neo-surface, #E6EEEA);
+  box-shadow: var(--neo-raised, 6px 6px 14px #bdcec5, -6px -6px 14px #f7fffb);
+  color: transparent;
+  font-size: 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+details.visit-actions > summary::-webkit-details-marker,
+details.household-actions > summary::-webkit-details-marker,
+.resident-table-actions > details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.visit-actions > summary::before,
+details.household-actions > summary::before,
+.resident-table-actions > details > summary::before {
+  content: "⋮";
+  color: #40584E;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+details.visit-actions > summary:active,
+details.household-actions > summary:active,
+.resident-table-actions > details > summary:active {
+  box-shadow: var(--neo-inset, inset 4px 4px 10px #bdcec5, inset -4px -4px 10px #f7fffb);
+}
+
+/* ---------- Every ⋮ menu panel: opens to the left of the button, bottom-aligned with the row ---------- */
+details.visit-actions,
+details.household-actions {
+  position: relative;
+}
+
+details.visit-actions[open] > div,
+details.household-actions[open] > .household-actions-menu,
+.resident-table-actions > details[open] > .resident-actions-menu {
+  position: absolute;
+  top: auto !important;
+  bottom: 0 !important;
+  left: auto !important;
+  right: calc(100% + 1.5rem) !important;
+  z-index: 60;
+}
+
+/* ---------- Every ⋮ menu panel: same look and item style on all pages ---------- */
+details.visit-actions > div,
+details.household-actions > .household-actions-menu,
+.resident-table-actions > details > .resident-actions-menu {
+  min-width: 11rem;
+  padding: 0.5rem;
+  border: 1px solid var(--neo-border, #71867d);
+  border-radius: var(--neo-radius-card, 16px);
+  background: var(--neo-surface, #E6EEEA);
+  box-shadow: var(--neo-floating, 8px 8px 16px #bdcec5, -8px -8px 16px #f7fffb);
+  display: grid;
+  gap: 0.25rem;
+}
+
+details.visit-actions > div > a,
+details.visit-actions > div > button,
+details.visit-actions > div form button,
+details.household-actions > .household-actions-menu > a,
+details.household-actions > .household-actions-menu > button,
+.resident-table-actions > details > .resident-actions-menu > a,
+.resident-table-actions > details > .resident-actions-menu > button,
+.resident-table-actions > details > .resident-actions-menu form button {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #1F2D28;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+details.visit-actions > div > a:hover,
+details.visit-actions > div > button:hover,
+details.visit-actions > div form button:hover,
+details.household-actions > .household-actions-menu > a:hover,
+details.household-actions > .household-actions-menu > button:hover,
+.resident-table-actions > details > .resident-actions-menu > a:hover,
+.resident-table-actions > details > .resident-actions-menu > button:hover,
+.resident-table-actions > details > .resident-actions-menu form button:hover {
+  background: var(--neo-surface, #E6EEEA);
+  box-shadow: var(--neo-inset, inset 4px 4px 10px #bdcec5, inset -4px -4px 10px #f7fffb);
+  color: #0F6F5A;
+}
+
+details.visit-actions > div form,
+.resident-table-actions > details > .resident-actions-menu form {
+  margin: 0;
+}
+
+/* ---------- ⋮ menu: stop cards and tables from clipping the open panel ---------- */
+:is(
+  .resident-directory-card,
+  .households-directory,
+  .resident-table-scroll,
+  .users-table-scroll,
+  .resident-table,
+  .households-table,
+  .users-table,
+  section,
+  .resident-mobile-list
+):has(details[open]) {
+  overflow: visible !important;
+}
+
+/* ---------- ⋮ menu: raise the open menu above the table header and rows ---------- */
+td:has(details[open]),
+th:has(details[open]),
+tr:has(details[open]) {
+  position: relative;
+  z-index: 100;
+}
+
+details.visit-actions[open],
+details.household-actions[open],
+.resident-table-actions details[open] {
+  position: relative;
+  z-index: 100;
+}
+
+details.visit-actions[open] > div,
+details.household-actions[open] > .household-actions-menu,
+.resident-table-actions details[open] > .resident-actions-menu {
+  z-index: 1000 !important;
+}
+
+thead th {
+  z-index: 0;
+}
+
+/* ---------- ⋮ menu: any table scroll wrapper must not clip an open menu ---------- */
+[class$="-table-scroll"]:has(details[open]),
+[class*="-table-scroll "]:has(details[open]) {
+  overflow: visible !important;
+}
+
+/* ---------- Residents table: name text uses the same spacing as the Users table ---------- */
+.resident-route .resident-table tbody td:first-child .resident-table-person {
+  gap: 0.75rem;
+  margin-left: 0;
+}
+
+.resident-route .resident-table tbody td:first-child .resident-table-person > div {
+  margin-left: 0;
+}
+
+.resident-route .resident-table tbody td:first-child .resident-table-person small {
+  margin-top: 0.3rem;
+}
+
+/* ---------- Health Records table: line up the "Resident" header with the name text, same as Users ---------- */
+.resident-route .health-table-scroll thead th:first-child {
+  padding-left: 6.5rem !important;
+  text-align: left !important;
+}
+
+.resident-route .health-table-scroll tbody td:first-child .users-person {
+  gap: 0.75rem;
+}
+
+/* ---------- Name suggestion dropdown: same box on every search (Residents style) ---------- */
+.staff-suggest-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.staff-suggest-wrap > input {
+  width: 100%;
+  min-width: 0;
+}
+
+ul.staff-suggest,
+.resident-route ul.staff-suggest {
+  position: absolute !important;
+  top: calc(100% + 0.5rem) !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 60 !important;
+  display: grid !important;
+  gap: 0.15rem;
+  max-height: 16rem;
+  margin: 0 !important;
+  padding: 0.5rem !important;
+  overflow-y: auto;
+  list-style: none !important;
+  border: 1px solid var(--neo-border, #71867d) !important;
+  border-radius: var(--neo-radius-card, 16px) !important;
+  background: var(--neo-surface, #E6EEEA) !important;
+  box-shadow: var(--neo-floating, 8px 8px 16px #bdcec5, -8px -8px 16px #f7fffb) !important;
+}
+
+ul.staff-suggest > li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+ul.staff-suggest > li > button {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #1F2D28;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+ul.staff-suggest > li[aria-selected="true"] > button,
+ul.staff-suggest > li > button:hover {
+  background: var(--neo-surface, #E6EEEA);
+  box-shadow: var(--neo-inset, inset 4px 4px 10px #bdcec5, inset -4px -4px 10px #f7fffb);
+  color: #0F6F5A;
+}
+
+li.staff-suggest-empty {
+  padding: 0.6rem 0.8rem;
+  color: #40584E;
+  font-size: 0.8rem;
+  list-style: none;
+}
+
+/* ---------- Maternal Care: header and name spacing match Users ---------- */
+.resident-route.program-maternal .health-table-scroll thead th:first-child {
+  padding-left: 6.5rem !important;
+  text-align: left !important;
+}
+
+.resident-route.program-maternal .health-table-scroll tbody td:first-child .users-person {
+  gap: 0.75rem;
+}
+
+/* ---------- Maternal Care: header and name spacing match Users ---------- */
+.resident-route.program-maternal .health-table-scroll thead th:first-child {
+  padding-left: 6.5rem !important;
+  text-align: left !important;
+}
+
+.resident-route.program-maternal .health-table-scroll tbody td:first-child .users-person {
+  gap: 0.75rem;
+}
+
+/* ---------- Immunizations: header and name spacing match Users ---------- */
+.resident-route.program-immunizations .health-table-scroll thead th:first-child {
+  padding-left: 6.5rem !important;
+  text-align: left !important;
+}
+
+.resident-route.program-immunizations .health-table-scroll tbody td:first-child .users-person {
+  gap: 0.75rem;
+}
+
+/* ---------- Child Health: header and name spacing match Users ---------- */
+.resident-route.program-child-health .health-table-scroll thead th:first-child {
+  padding-left: 6.5rem !important;
+  text-align: left !important;
+}
+
+.resident-route.program-child-health .health-table-scroll tbody td:first-child .users-person {
+  gap: 0.75rem;
+}
+
+/* ---------- Senior Citizens: header and name spacing match Users ---------- */
+.resident-route.program-senior-citizens .health-table-scroll thead th:first-child {
+  padding-left: 6.5rem !important;
+  text-align: left !important;
+}
+
+.resident-route.program-senior-citizens .health-table-scroll tbody td:first-child .users-person {
+  gap: 0.75rem;
+}
+
+/* ---------- Maternal Care: center all information columns, Resident stays left ---------- */
+.resident-route.program-maternal .health-table-scroll :is(th, td):nth-child(n+2) {
+  text-align: center !important;
+}
+
+.resident-route.program-maternal .health-table-scroll tbody td:nth-child(n+2) > * {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- Visit type, nutrition, and status: one shared pill style in health and program tables ---------- */
+.resident-route .health-table-scroll .users-role,
+.resident-route .health-table-scroll .resident-status,
+.resident-route .health-table-scroll .program-immunization-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: #e2f2eb;
+  color: #0F6F5A;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.resident-route .health-table-scroll .users-role::before,
+.resident-route .health-table-scroll .resident-status::before,
+.resident-route .health-table-scroll .program-immunization-status::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.resident-route .health-table-scroll .resident-status > i {
+  display: none;
+}
+
+.resident-route .health-table-scroll .resident-status.is-inactive {
+  background: #eef0ef;
+  color: #40584E;
+}
+
+/* ---------- Visit type, nutrition, and status: small green box with border and radius ---------- */
+.resident-route .health-table-scroll .users-role,
+.resident-route .health-table-scroll .resident-status,
+.resident-route .health-table-scroll .program-immunization-status {
+  border: 1px solid var(--neo-border, #71867d);
+  border-radius: var(--neo-radius-control, 12px);
+  background: #e2f2eb;
+  color: #0F6F5A;
+  padding: 0.35rem 0.8rem;
+}
+
+.resident-route .health-table-scroll .resident-status.is-inactive {
+  border-color: var(--neo-border, #71867d);
+  border-radius: var(--neo-radius-control, 12px);
+  background: #eef0ef;
+  color: #40584E;
+}
+
+/* ---------- Immunization status: one dot only (the text dot) ---------- */
+.resident-route .health-table-scroll .program-immunization-status::before {
+  display: none;
+}
+
+/* ---------- Immunization status: same dot as every other status ---------- */
+.resident-route .health-table-scroll .program-immunization-status::before {
+  display: inline-block;
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* ---------- Schedule: cards, calendar, events, and dialog aligned with the site theme ---------- */
+.resident-route .schedule-card {
+  padding: 1.25rem;
+  border: 1px solid var(--neo-border, #71867d);
+  border-radius: var(--neo-radius-card, 16px);
+  background: var(--neo-surface, #E6EEEA);
+  box-shadow: var(--neo-raised, 6px 6px 14px #bdcec5, -6px -6px 14px #f7fffb);
+}
+
+.resident-route .schedule-calendar-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.resident-route .schedule-calendar-heading h3 {
+  margin: 0;
+  color: #1F2D28;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.resident-route .schedule-calendar-heading nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.resident-route .schedule-calendar-heading nav a {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--neo-border, #71867d);
+  border-radius: var(--neo-radius-control, 12px);
+  background: var(--neo-surface, #E6EEEA);
+  box-shadow: var(--neo-raised, 6px 6px 14px #bdcec5, -6px -6px 14px #f7fffb);
+  color: #0F6F5A;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.resident-route .schedule-calendar-heading nav a:hover {
+  background: #168B70;
+  color: #FFFFFF;
+}
+
+.resident-route .schedule-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+
+.resident-route .schedule-weekdays span {
+  padding: 0.4rem 0;
+  color: #40584E;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.resident-route .schedule-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.resident-route .schedule-day {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-height: 5.5rem;
+  padding: 0.4rem;
+  border: 1px solid var(--neo-border, #71867d);
+  border-radius: 12px;
+  background: var(--neo-surface, #E6EEEA);
+  min-width: 0;
+}
+
+.resident-route .schedule-day.is-other {
+  opacity: 0.45;
+}
+
+.resident-route .schedule-day > span {
+  align-self: flex-start;
+  color: #1F2D28;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.resident-route .schedule-day > span.is-today {
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  background: #168B70;
+  color: #FFFFFF;
+}
+
+.resident-route .schedule-day small {
+  color: #40584E;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.resident-route .schedule-event {
+  overflow: hidden;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid var(--neo-border, #71867d);
+  border-radius: 8px;
+  background: #e2f2eb;
+  color: #0F6F5A;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.resident-route .schedule-event:hover {
+  background: #168B70;
+  color: #FFFFFF;
+}
+
+.resident-route .schedule-upcoming-event {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--neo-border, #71867d);
+}
+
+.resident-route .schedule-date {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  padding: 0.5rem 0.25rem;
+  border: 1px solid var(--neo-border, #71867d);
+  border-radius: var(--neo-radius-control, 12px);
+  background: var(--neo-surface, #E6EEEA);
+  box-shadow: var(--neo-raised, 6px 6px 14px #bdcec5, -6px -6px 14px #f7fffb);
+}
+
+.resident-route .schedule-date small {
+  color: #40584E;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.resident-route .schedule-date strong {
+  color: #0F6F5A;
+  font-size: 1.1rem;
+}
+
+.resident-route .schedule-upcoming-event button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #1F2D28;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.resident-route .schedule-upcoming-event p {
+  margin: 0.15rem 0;
+  color: #0F6F5A;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.resident-route .schedule-upcoming-event > div > small {
+  color: #40584E;
+  font-size: 0.75rem;
+}
+
+.resident-route .schedule-empty {
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.resident-route .schedule-empty h4 {
+  margin: 0.5rem 0 0.25rem;
+  color: #1F2D28;
+}
+
+.resident-route .schedule-empty p {
+  color: #40584E;
+  font-size: 0.85rem;
+}
+
+.resident-route dialog.schedule-dialog {
+  width: min(92vw, 32rem);
+  padding: 1.5rem;
+  border: 1px solid var(--neo-border, #71867d);
+  border-radius: var(--neo-radius-card, 16px);
+  background: var(--neo-surface, #E6EEEA);
+  box-shadow: var(--neo-floating, 8px 8px 16px #bdcec5, -8px -8px 16px #f7fffb);
+  color: #1F2D28;
+}
+
+.resident-route dialog.schedule-dialog::backdrop {
+  background: rgba(31, 45, 40, 0.35);
+}
+
+.resident-route .schedule-dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.resident-route .schedule-dialog-heading h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.resident-route .schedule-dialog-heading button {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--neo-border, #71867d);
+  border-radius: 50%;
+  background: var(--neo-surface, #E6EEEA);
+  box-shadow: var(--neo-raised, 6px 6px 14px #bdcec5, -6px -6px 14px #f7fffb);
+  color: #1F2D28;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.resident-route .schedule-dialog dl > div {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--neo-border, #71867d);
+}
+
+.resident-route .schedule-dialog dt {
+  color: #40584E;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.resident-route .schedule-dialog dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* ---------- Schedule: stat cards and softer neumorphic calendar ---------- */
+.resident-route .schedule-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.resident-route .schedule-stat {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--neo-border, #71867d);
+  border-radius: var(--neo-radius-card, 16px);
+  background: var(--neo-surface, #E6EEEA);
+  box-shadow: var(--neo-raised, 6px 6px 14px #bdcec5, -6px -6px 14px #f7fffb);
+}
+
+.resident-route .schedule-stat small {
+  color: #40584E;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.resident-route .schedule-stat strong {
+  color: #0F6F5A;
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+.resident-route .schedule-stat:nth-child(3) strong {
+  color: #E87928;
+}
+
+.resident-route .schedule-stat p {
+  margin: 0;
+  color: #40584E;
+  font-size: 0.75rem;
+}
+
+.resident-route .schedule-day {
+  min-height: 4.5rem;
+  padding: 0.35rem 0.2rem;
+  border: 0;
+  background: transparent;
+  align-items: center;
+}
+
+.resident-route .schedule-day > span {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  align-self: center;
+  border-radius: 12px;
+  color: #40584E;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.resident-route .schedule-day > span.is-today {
+  background: var(--neo-surface, #E6EEEA);
+  box-shadow: inset 4px 4px 8px #bdcec5, inset -4px -4px 8px #f7fffb;
+  color: #168B70;
+  font-weight: 700;
+}
+
+.resident-route .schedule-event {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: 100%;
+  padding: 0.2rem 0.45rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--neo-surface, #E6EEEA);
+  box-shadow: var(--neo-inset, inset 4px 4px 10px #bdcec5, inset -4px -4px 10px #f7fffb);
+  color: #0F6F5A;
+  font-size: 0.65rem;
+}
+
+.resident-route .schedule-event::before {
+  content: "";
+  flex-shrink: 0;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: #168B70;
+}
+
+.resident-route .schedule-event:hover {
+  background: var(--neo-surface, #E6EEEA);
+  color: #0F6F5A;
+}
+
+/* ---------- Schedule event dialog: cleaner layout, Edit removed ---------- */
+.resident-route .schedule-dialog dl > div {
+  grid-template-columns: 8rem minmax(0, 1fr);
+}
+
+.resident-route .schedule-dialog dd {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.resident-route .schedule-dialog .visit-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.resident-route .schedule-dialog > button.resident-button--secondary {
+  display: block;
+  margin: 0.75rem 0 0 auto;
+}
+
+/* ---------- Schedule calendar: event title under the day number, in a green oval ---------- */
+.resident-route .schedule-day {
+  align-items: stretch;
+  min-height: 5.25rem;
+  gap: 0.3rem;
+}
+
+.resident-route .schedule-day > span {
+  align-self: center;
+}
+
+.resident-route .schedule-event {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.25rem 0.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: #168B70;
+  box-shadow: none;
+  color: #FFFFFF;
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.resident-route .schedule-event::before {
+  content: none;
+  display: none;
+}
+
+.resident-route .schedule-event:hover,
+.resident-route .schedule-event:focus-visible {
+  background: #0F6F5A;
+  color: #FFFFFF;
+}
+
+.resident-route .schedule-day > small {
+  align-self: center;
+  color: #40584E;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+/* ---------- Schedule event dialog: centered, green header, red Delete on the left, Close on the right ---------- */
+.resident-route dialog.schedule-dialog {
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  width: min(92vw, 32rem);
+  padding: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.resident-route .schedule-dialog-heading {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  background: #168B70;
+  color: #FFFFFF;
+}
+
+.resident-route .schedule-dialog-heading h3 {
+  color: #FFFFFF;
+}
+
+.resident-route .schedule-dialog-heading button {
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+  color: #FFFFFF;
+}
+
+.resident-route .schedule-dialog dl {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: 0;
+  padding: 0 1.5rem;
+}
+
+.resident-route .schedule-dialog .visit-form-actions {
+  grid-column: 1;
+  grid-row: 3;
+  display: flex;
+  justify-content: flex-start;
+  margin: 1rem 0 1.25rem 1.5rem;
+}
+
+.resident-route .schedule-dialog > button.resident-button--secondary {
+  grid-column: 2;
+  grid-row: 3;
+  display: block;
+  margin: 1rem 1.5rem 1.25rem 0;
+}
+
+.resident-route .schedule-dialog .visit-form-actions button[type="submit"] {
+  border: 1px solid #B42323;
+  background: var(--neo-surface, #E6EEEA);
+  color: #B42323;
+}
+
+.resident-route .schedule-dialog .visit-form-actions button[type="submit"]:hover {
+  background: #B42323;
+  color: #FFFFFF;
+}
+
+/* ---------- Schedule dialog: no shadow and no backdrop shade ---------- */
+.resident-route dialog.schedule-dialog {
+  box-shadow: none;
+}
+
+.resident-route dialog.schedule-dialog::backdrop {
+  background: transparent;
+}
+
+/* ---------- Schedule: remove stray horizontal lines on the calendar and stat row containers ---------- */
+.resident-route .schedule-calendar-heading,
+.resident-route .schedule-weekdays,
+.resident-route .schedule-days,
+.resident-route .schedule-stats {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+/* ---------- Schedule: phone layout ---------- */
+@media (max-width: 700px) {
+  .resident-route .schedule-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1rem;
+  }
+
+  .resident-route .schedule-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .resident-route .schedule-stat {
+    padding: 0.8rem 0.9rem;
+  }
+
+  .resident-route .schedule-stat strong {
+    font-size: 1.3rem;
+  }
+
+  .resident-route .schedule-stat p {
+    font-size: 0.68rem;
+  }
+
+  .resident-route .schedule-card {
+    padding: 0.9rem;
+  }
+
+  .resident-route .schedule-calendar-heading {
+    align-items: flex-start;
+  }
+
+  .resident-route .schedule-calendar-heading nav a {
+    min-width: 2.2rem;
+    height: 2.2rem;
+  }
+
+  .resident-route .schedule-weekdays,
+  .resident-route .schedule-days {
+    gap: 0.15rem;
+  }
+
+  .resident-route .schedule-weekdays span {
+    font-size: 0.6rem;
+    letter-spacing: 0.02em;
+  }
+
+  .resident-route .schedule-day {
+    min-height: 3.2rem;
+    padding: 0.2rem 0;
+    align-items: center;
+  }
+
+  .resident-route .schedule-day > span {
+    width: 1.7rem;
+    height: 1.7rem;
+    font-size: 0.75rem;
+  }
+
+  .resident-route .schedule-event {
+    width: 0.5rem;
+    height: 0.5rem;
+    min-height: 0;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 0;
+    background: #168B70;
+    box-shadow: none;
+  }
+
+  .resident-route .schedule-event::before {
+    content: none;
+    display: none;
+  }
+
+  .resident-route .schedule-day > small {
+    font-size: 0.6rem;
+  }
+
+  .resident-route .schedule-heading-actions {
+    flex-wrap: wrap;
+  }
+
+  .resident-route .schedule-dialog dl > div {
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+
+  .resident-route .schedule-dialog .visit-form-actions {
+    margin-left: 1.25rem;
+  }
+
+  .resident-route .schedule-dialog > button.resident-button--secondary {
+    margin-right: 1.25rem;
+  }
+}
+
+/* ---------- Schedule dialog: stay hidden while closed ---------- */
+.resident-route dialog.schedule-dialog:not([open]) {
+  display: none !important;
+}
+
+/* ---------- Schedule: event progress card ---------- */
+.resident-route .schedule-progress {
+  margin-top: 1.25rem;
+}
+
+.resident-route .schedule-progress-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0.25rem 0 1rem;
+  color: #40584E;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.resident-route .schedule-progress-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.resident-route .schedule-progress-legend i {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 3px;
+}
+
+.resident-route .schedule-progress .is-completed {
+  background: #168B70;
+}
+
+.resident-route .schedule-progress .is-upcoming {
+  background: #E87928;
+}
+
+.resident-route .schedule-progress-chart {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid var(--neo-border, #71867d);
+  border-radius: var(--neo-radius-card, 16px);
+  background: var(--neo-surface, #E6EEEA);
+  box-shadow: inset 6px 6px 12px #bdcec5, inset -6px -6px 12px #f7fffb;
+}
+
+.resident-route .schedule-progress-year + .schedule-progress-year {
+  margin-top: 1.25rem;
+}
+
+.resident-route .schedule-progress-year > strong {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #1F2D28;
+  font-size: 0.85rem;
+}
+
+.resident-route .schedule-progress-bars {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(2rem, 1fr));
+  gap: 0.4rem;
+  align-items: end;
+  min-width: 26rem;
+}
+
+.resident-route .schedule-progress-col {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+}
+
+.resident-route .schedule-progress-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  max-width: 1.6rem;
+  height: 8rem;
+  overflow: hidden;
+  border-radius: 8px;
+  background: rgba(113, 134, 125, 0.12);
+}
+
+.resident-route .schedule-progress-stack span {
+  display: block;
+  width: 100%;
+}
+
+.resident-route .schedule-progress-stack .is-upcoming {
+  border-radius: 6px 6px 0 0;
+}
+
+.resident-route .schedule-progress-stack .is-completed {
+  border-radius: 0 0 6px 6px;
+}
+
+.resident-route .schedule-progress-col small {
+  color: #40584E;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+/* ---------- Schedule progress: one year at a time ---------- */
+.resident-route .schedule-progress-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.resident-route .schedule-progress-nav strong {
+  min-width: 5rem;
+  color: #0F6F5A;
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+.resident-route .schedule-progress-nav a,
+.resident-route .schedule-progress-nav span {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--neo-border, #71867d);
+  border-radius: var(--neo-radius-control, 12px);
+  background: var(--neo-surface, #E6EEEA);
+  box-shadow: var(--neo-raised, 6px 6px 14px #bdcec5, -6px -6px 14px #f7fffb);
+  color: #0F6F5A;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.resident-route .schedule-progress-nav a:hover {
+  background: #168B70;
+  color: #FFFFFF;
+}
+
+.resident-route .schedule-progress-nav span.is-disabled {
+  opacity: 0.35;
+  box-shadow: none;
+}
+
+.resident-route .schedule-progress-empty {
+  margin: 2rem 0;
+  color: #40584E;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* ---------- Schedule progress: year arrows on the same row as the legend ---------- */
+.resident-route .schedule-progress-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.resident-route .schedule-progress-row .schedule-progress-legend {
+  margin: 0;
+}
+
+.resident-route .schedule-progress-row .schedule-progress-nav {
+  margin: 0;
+}
+
+.resident-route .schedule-progress-row .schedule-progress-nav a,
+.resident-route .schedule-progress-row .schedule-progress-nav span {
+  width: 2.2rem;
+  height: 2.2rem;
+  font-size: 1rem;
+}
+
+.resident-route .schedule-progress-row .schedule-progress-nav strong {
+  min-width: 4rem;
+  font-size: 1.1rem;
+}
+
+/* ---------- Event Progress: header inside the card, green and orange count pills ---------- */
+.resident-route .schedule-progress-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  border: 0;
+}
+
+.resident-route .schedule-progress-head h3 {
+  margin: 0;
+  color: #1F2D28;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.resident-route .schedule-progress-head p {
+  margin: 0.2rem 0 0;
+  color: #40584E;
+  font-size: 0.8rem;
+}
+
+.resident-route .schedule-progress-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.resident-route .schedule-progress-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: var(--neo-radius-control, 12px);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.resident-route .schedule-progress-count.is-completed {
+  background: #168B70;
+}
+
+.resident-route .schedule-progress-count.is-upcoming {
+  background: #E87928;
+}
+
+.resident-route .schedule-progress-row {
+  border-bottom: 0;
+}
+
+/* ---------- Confirmation dialog (replaces window.confirm) ---------- */
+dialog.ui-dialog:has(.ui-confirm) { padding: 0; }
+.ui-confirm {
+  display: grid;
+  gap: 1rem;
+  min-width: min(92vw, 380px);
+  padding: 1.5rem;
+  background: #E6EEEA;
+  color: #1F2D28;
+  border: 1px solid #71867d;
+  border-radius: 16px;
+  font-family: Arial, sans-serif;
+}
+.ui-confirm h3 { margin: 0; font-size: 1.05rem; color: #0F6F5A; }
+.ui-confirm-message { margin: 0; color: #40584E; font-size: 0.9rem; line-height: 1.5; }
+.ui-confirm-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 0.75rem; }
+.resident-button.ui-confirm-danger { background: #B42323; border-color: #B42323; color: #FFFFFF; }
+.resident-button.ui-confirm-danger:hover { background: #8F1B1B; border-color: #8F1B1B; color: #FFFFFF; }
+
+/* ---------- Toast: loading tone ---------- */
+.ui-toast--loading .ui-toast-message::before {
+  content: "";
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 0.5rem;
+  border: 2px solid #168B70;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -0.12em;
+  animation: ui-toast-spin 0.8s linear infinite;
+}
+@keyframes ui-toast-spin { to { transform: rotate(360deg); } }
+
+/* ---------- Confirmation dialog: centered on desktop and mobile, no shadow ---------- */
+dialog.ui-dialog:has(.ui-confirm) {
+  position: fixed !important;
+  inset: 0 !important;
+  margin: auto !important;
+  width: fit-content !important;
+  height: fit-content !important;
+  max-width: calc(100vw - 2rem) !important;
+  max-height: calc(100dvh - 2rem) !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+dialog.ui-dialog:has(.ui-confirm)::backdrop {
+  background: rgba(31, 45, 40, 0.35);
+  backdrop-filter: none;
+}
+.ui-confirm {
+  box-shadow: none !important;
+  width: min(92vw, 380px);
+  box-sizing: border-box;
+}
+@media (max-width: 480px) {
+  .ui-confirm { padding: 1.25rem; }
+  .ui-confirm-actions .resident-button { flex: 1 1 auto; text-align: center; }
+}
+
+/* ---------- Calendar: Today in the month row, coloured date circles ---------- */
+.resident-route .schedule-calendar-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.resident-route .schedule-month-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 0.4rem;
+}
+.resident-route .schedule-month-row h3 { margin: 0; }
+.resident-route .schedule-month-row > a {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 0.6rem;
+  border: 1px solid #71867d;
+  border-radius: 12px;
+  background: #E6EEEA;
+  color: #0F6F5A;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: none;
+}
+.resident-route .schedule-today-link {
+  display: inline-grid;
+  place-items: center;
+  height: 2.25rem;
+  padding: 0 1rem;
+  border: 1px solid #71867d;
+  border-radius: 12px;
+  background: #E6EEEA;
+  color: #0F6F5A;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: none;
+}
+.resident-route .schedule-day-number {
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 2px solid;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: none;
+}
+.resident-route .schedule-day-number.is-upcoming { border-color: #E87928; color: #B85A12; }
+.resident-route .schedule-day-number.is-completed { border-color: #168B70; color: #0F6F5A; }
+.resident-route .schedule-day-number.is-upcoming:hover { background: #fdf1e7; }
+.resident-route .schedule-day-number.is-completed:hover { background: #e2f2eb; }
+
+.resident-route .schedule-upcoming-event .schedule-date {
+  border-color: #E87928 !important;
+  background: #fdf1e7 !important;
+}
+.resident-route .schedule-upcoming-event .schedule-date strong,
+.resident-route .schedule-upcoming-event .schedule-date small { color: #B85A12 !important; }
+.resident-route .schedule-upcoming-event > div:last-child > button,
+.resident-route .schedule-upcoming-event > div:last-child > p { color: #B85A12 !important; }
+
+/* ---------- Calendar: solid status colours and aligned heading ---------- */
+.resident-route .schedule-day-number.is-upcoming,
+.resident-route .schedule-day-number.is-upcoming:hover {
+  background: #E87928;
+  border-color: #E87928;
+  color: #FFFFFF;
+}
+.resident-route .schedule-day-number.is-completed,
+.resident-route .schedule-day-number.is-completed:hover {
+  background: #168B70;
+  border-color: #168B70;
+  color: #FFFFFF;
+}
+.resident-route .schedule-day-number.is-upcoming:hover { background: #D96A1F; }
+.resident-route .schedule-day-number.is-completed:hover { background: #0F6F5A; }
+
+.resident-route .schedule-upcoming-event .schedule-date {
+  background: #E87928 !important;
+  border-color: #E87928 !important;
+}
+.resident-route .schedule-upcoming-event .schedule-date strong,
+.resident-route .schedule-upcoming-event .schedule-date small {
+  color: #FFFFFF !important;
+}
+
+.resident-route .schedule-calendar-heading {
+  display: grid !important;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 1rem;
+  row-gap: 0.25rem;
+}
+.resident-route .schedule-calendar-heading > div:first-child { display: contents; }
+.resident-route .schedule-calendar-heading .resident-eyebrow {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+}
+.resident-route .schedule-month-row {
+  grid-column: 1;
+  grid-row: 2;
+  margin-top: 0;
+}
+.resident-route .schedule-today-link {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+}
+.resident-route .schedule-weekdays { margin-top: 1rem; }
+
+/* ---------- Calendar heading: eyebrow above, month row and Today on one line ---------- */
+.resident-route .schedule-calendar-heading {
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  grid-template-columns: none !important;
+}
+.resident-route .schedule-month-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.resident-route .schedule-month-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  grid-column: auto;
+  grid-row: auto;
+  margin-top: 0;
+}
+.resident-route .schedule-today-link {
+  grid-column: auto;
+  grid-row: auto;
+  justify-self: auto;
+  margin-left: auto;
+}
+
+/* ---------- Calendar heading: month on the left, ‹ Today › on the right ---------- */
+.resident-route .schedule-month-bar h3 { margin: 0; }
+.resident-route .schedule-month-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: auto;
+}
+.resident-route .schedule-month-row > .schedule-today-link {
+  min-width: 0;
+  height: 2.25rem;
+  padding: 0 1rem;
+  margin: 0;
+}
+
+/* ---------- Calendar: "Today" tag under today's date ---------- */
+.resident-route .schedule-day:has(.is-today)::after {
+  content: "Today";
+  display: inline-block;
+  margin-top: 0.25rem;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid #71867d;
+  border-radius: 999px;
+  background: #e2f2eb;
+  color: #0F6F5A;
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* ---------- Calendar: centre each day, green "Today" tag aligned under the number ---------- */
+.resident-route .schedule-day {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+}
+.resident-route .schedule-day > span,
+.resident-route .schedule-day > button {
+  align-self: center;
+}
+.resident-route .schedule-day:has(.is-today)::after {
+  align-self: center;
+  width: max-content;
+  margin-top: 0.3rem;
+  padding: 0.12rem 0.6rem;
+  border: 1px solid #168B70;
+  background: #168B70;
+  color: #FFFFFF;
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+/* ---------- Calendar: Philippine holidays ---------- */
+.resident-route .schedule-holiday-dot {
+  display: inline-block;
+  flex: none;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin: 0.2rem 0 0;
+  border-radius: 50%;
+  background: #B42323;
+}
+.resident-route .schedule-holiday-list {
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.9rem 0 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid #71867d;
+  border-radius: 12px;
+}
+.resident-route .schedule-holiday-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  color: #1F2D28;
+}
+.resident-route .schedule-holiday-list li strong {
+  min-width: 3.5rem;
+  color: #B42323;
+}
+.resident-route .schedule-holiday-list .schedule-holiday-dot { margin: 0; }
+
+/* ---------- Upcoming / Completed toggle ---------- */
+.resident-route .schedule-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.resident-route .schedule-view-toggle {
+  align-self: center;
+  height: 2.25rem;
+  padding: 0 1rem;
+  border: 1px solid #71867d;
+  border-radius: 12px;
+  background: #E6EEEA;
+  color: #0F6F5A;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: none;
+}
+.resident-route .schedule-view-toggle:hover {
+  background: #168B70;
+  border-color: #168B70;
+  color: #FFFFFF;
+}
+.resident-route .schedule-upcoming-event.is-completed .schedule-date {
+  background: #168B70 !important;
+  border-color: #168B70 !important;
+}
+.resident-route .schedule-upcoming-event.is-completed > div:last-child > button,
+.resident-route .schedule-upcoming-event.is-completed > div:last-child > p {
+  color: #0F6F5A !important;
+}
+
+/* ---------- Upcoming / Completed icon toggle ---------- */
+.resident-route .schedule-section-head {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+.resident-route .schedule-view-toggle {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid #71867d;
+  border-radius: 999px;
+  background: #E6EEEA;
+  color: #0F6F5A;
+  cursor: pointer;
+  box-shadow: none;
+}
+.resident-route .schedule-view-toggle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.resident-route .schedule-view-toggle:hover,
+.resident-route .schedule-view-toggle:focus-visible {
+  background: #168B70;
+  border-color: #168B70;
+  color: #FFFFFF;
+}
+
+/* ---------- Custom tooltip (replaces native title tooltips) ---------- */
+.ui-tooltip {
+  position: fixed;
+  z-index: 10000;
+  pointer-events: none;
+  max-width: min(260px, calc(100vw - 16px));
+  padding: 0.4rem 0.7rem;
+  border: 1px solid #0F6F5A;
+  border-radius: 10px;
+  background: #168B70;
+  color: #FFFFFF;
+  font-family: Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  box-shadow: none;
+}
+.ui-tooltip[hidden] { display: none; }
+
+/* ---------- Upcoming / Completed toggle colour follows the view ---------- */
+.resident-route .schedule-view-toggle.is-upcoming {
+  background: #E87928;
+  border-color: #E87928;
+  color: #FFFFFF;
+}
+.resident-route .schedule-view-toggle.is-completed {
+  background: #168B70;
+  border-color: #168B70;
+  color: #FFFFFF;
+}
+.resident-route .schedule-view-toggle.is-upcoming:hover,
+.resident-route .schedule-view-toggle.is-upcoming:focus-visible {
+  background: #D96A1F;
+  border-color: #D96A1F;
+}
+.resident-route .schedule-view-toggle.is-completed:hover,
+.resident-route .schedule-view-toggle.is-completed:focus-visible {
+  background: #0F6F5A;
+  border-color: #0F6F5A;
+}
+
+/* ---------- Upcoming / Completed card: space below the heading ---------- */
+.resident-route .schedule-upcoming .schedule-section-head {
+  margin-bottom: 1rem;
+}
+.resident-route .schedule-upcoming .schedule-section-head + div > .schedule-upcoming-event:first-child {
+  padding-top: 0.5rem;
+}
+
+/* ---------- Upcoming / Completed events: each event in its own container, lifts on hover ---------- */
+.resident-route .schedule-upcoming .schedule-upcoming-event {
+  display: flex !important;
+  gap: 0.8rem;
+  align-items: center;
+  margin: 0 0 0.75rem !important;
+  padding: 0.9rem 1rem !important;
+  border: 1px solid #71867d !important;
+  border-radius: 14px !important;
+  background: #E6EEEA;
+  box-shadow: none;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.resident-route .schedule-upcoming .schedule-upcoming-event:hover,
+.resident-route .schedule-upcoming .schedule-upcoming-event:focus-within {
+  transform: translateY(-3px);
+  border-color: #168B70 !important;
+}
+.resident-route .schedule-upcoming .schedule-upcoming-event.is-completed:hover,
+.resident-route .schedule-upcoming .schedule-upcoming-event.is-completed:focus-within {
+  border-color: #168B70 !important;
+}
+.resident-route .schedule-upcoming .schedule-upcoming-event:hover:not(.is-completed),
+.resident-route .schedule-upcoming .schedule-upcoming-event:focus-within:not(.is-completed) {
+  border-color: #E87928 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .resident-route .schedule-upcoming .schedule-upcoming-event { transition: none; }
+  .resident-route .schedule-upcoming .schedule-upcoming-event:hover { transform: none; }
+}
+
+/* ---------- Event Progress: red holiday pill beside "1 upcoming" ---------- */
+.resident-route .schedule-progress-counts::after {
+  content: "13 holidays";
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.9rem;
+  border-radius: 12px;
+  background: #B42323;
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ---------- Event Progress: red pill shows events in the year on screen ---------- */
+.resident-route .schedule-progress-counts::after { content: none; }
+.resident-route .schedule-progress-count.is-events {
+  background: #B42323;
+  color: #FFFFFF;
+}
+
+/* ---------- Custom tooltip: white container, black text ---------- */
+.ui-tooltip {
+  background: #FFFFFF;
+  color: #000000;
+  border: 1px solid #71867d;
+}
+
+/* ---------- Program list pages: row hover ---------- */
+.resident-route[class*="program-"] .households-table tbody tr:hover td {
+  background: #EEF6F2;
+}
+
+/* ---------- ⋮ menus: hide while a confirmation dialog is open (all pages) ---------- */
+dialog.ui-dialog:has(.ui-confirm) {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  z-index: 1000;
+}
+
+/* ---------- Confirmation dialogs: always centred on screen (all pages, phone and desktop) ---------- */
+dialog.ui-dialog:has(.ui-confirm) {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  margin: auto !important;
+  width: fit-content !important;
+  height: fit-content !important;
+  max-width: calc(100vw - 2rem) !important;
+  max-height: calc(100vh - 2rem) !important;
+  transform: none !important;
+}
+
+/* ---------- Confirmation dialogs: no shadow, clear layout, red delete button ---------- */
+dialog.ui-dialog:has(.ui-confirm) {
+  box-shadow: none !important;
+}
+.ui-dialog .ui-confirm {
+  text-align: left;
+}
+.ui-dialog .ui-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+.ui-dialog .ui-confirm-danger {
+  background: #B42323;
+  border-color: #B42323;
+  color: #FFFFFF;
+}
+.ui-dialog .ui-confirm-danger:hover,
+.ui-dialog .ui-confirm-danger:focus-visible {
+  background: #8F1C1C;
+  border-color: #8F1C1C;
+  color: #FFFFFF;
+}

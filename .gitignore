@@ -39,3 +39,34 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Temporary files and logs
+*.log
+*.tmp
+
+# Backup files
+*.bak
+*.bak-*
+all.txt
+*.bak*
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+*.tmp
+*.tsbuildinfo
+
+# Generated or accidental root files
+all.txt
+div*
+ewebsite-2@0.1.0
+next

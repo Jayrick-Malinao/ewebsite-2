@@ -1,0 +1,14 @@
+.ui-confirm-danger,
+.ui-confirm .households-danger-button,
+.ui-record-dialog .resident-button--danger {
+  border: 1px solid transparent !important;
+  background: #B42323 !important;
+  color: #FFFFFF !important;
+  font-weight: 700;
+}
+
+.ui-confirm-danger:hover,
+.ui-confirm .households-danger-button:hover,
+.ui-record-dialog .resident-button--danger:hover {
+  background: #8f1b1b !important;
+}

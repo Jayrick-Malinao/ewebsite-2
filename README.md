@@ -1,5 +1,7 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+The [project tree](tree_structure.md) lists the application files. Run `node scripts\generate-tree.mjs` after adding, removing, moving, or renaming files.
+
 ## Getting Started
 
 First, run the development server:
