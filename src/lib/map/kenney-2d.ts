@@ -1,0 +1,35 @@
+// 2D Kenney tiles for map objects. Files live in public/map-kenney-2d/.
+// null = no matching tile in the downloaded packs; a colored block is shown instead.
+export const KENNEY_2D_DIR = "/map-kenney-2d/";
+
+export const KENNEY_2D_MAP: Record<string, string | null> = {
+  "Straight Road": "landscapeTiles_080.png",
+  "Concrete Road": "landscapeTiles_081.png",
+  "Pedestrian Crossing": "landscapeTiles_081.png",
+  "Bridge": "bridgeHighEW.png",
+  "River": "riverSlopeE.png",
+  "Stone Wall": "landscapeTiles_089.png",
+  "Concrete Wall": "landscapeTiles_090.png",
+  "Basketball Court": "landscapeTiles_094.png",
+  "Metal Gate": null,
+  "Wooden Gate": null,
+  "Narra Tree": null,
+  "Calamansi Tree": null,
+  "Barangay Health Center": "buildingTiles_024.png",
+  "Barangay Hall": "buildingTiles_024.png",
+  "Church": "buildingTiles_024.png",
+  "Elementary School": "buildingTiles_024.png",
+  "High School": "buildingTiles_024.png",
+  "Small House": "buildingTiles_000.png",
+  "Medium House": "buildingTiles_000.png",
+  "Large House": "buildingTiles_000.png",
+  "Modern House": "buildingTiles_000.png",
+  "Traditional Filipino House": "buildingTiles_000.png",
+  "Bahay Kubo": "buildingTiles_000.png",
+  "Wooden House": "buildingTiles_000.png",
+  "Concrete House": "buildingTiles_000.png",
+  "Two-Storey House": "buildingTiles_000.png",
+  "Apartment": "buildingTiles_000.png",
+  "Row Houses": "buildingTiles_000.png",
+  "Stilt House": "buildingTiles_000.png",
+};

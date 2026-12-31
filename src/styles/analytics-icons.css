@@ -1,0 +1,472 @@
+.analytics-title-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-right: 0.55rem;
+  border-radius: 9px;
+  background: #E6EEEA;
+  color: #168B70;
+  vertical-align: middle;
+  box-shadow: 3px 3px 8px #bdcec5, -3px -3px 8px #f7fffb;
+  flex: 0 0 auto;
+}
+
+/* Section heading as a card band, like the Stock in vs stock out header */
+.analytics-route .analytics-section-band {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 1rem 1.2rem;
+  margin: 0 0 1rem;
+  background: #E6EEEA;
+  border: 1px solid #71867d;
+  border-radius: 16px;
+  box-shadow: none;
+}
+.analytics-route .analytics-section-band h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1F2D28;
+}
+.analytics-route .analytics-section-band p {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  color: #40584E;
+}
+
+/* Each section is one container: its heading and its content sit inside it */
+.analytics-route section.analytics-section:not(:has(.analytics-program-grid)) {
+  margin: 0 0 1.25rem;
+  padding: 1rem;
+  background: #E6EEEA;
+  border: 1px solid #71867d;
+  border-radius: 16px;
+}
+.analytics-route section.analytics-section:not(:has(.analytics-program-grid)) > .analytics-section-band {
+  margin: 0 0 1rem;
+  padding: 0 0 0.9rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #dfece5;
+  border-radius: 0;
+}
+
+/* Container values copied from the Schedule page (.resident-route .schedule-card) */
+.analytics-route section.analytics-section:not(:has(.analytics-program-grid)),
+.analytics-route .analytics-card {
+  padding: 1.25rem;
+  border: 1px solid #71867d;
+  border-radius: 16px;
+  background: #E6EEEA;
+  box-shadow: 6px 6px 14px #bdcec5, -6px -6px 14px #f7fffb;
+}
+@media (max-width: 640px) {
+  .analytics-route section.analytics-section:not(:has(.analytics-program-grid)),
+  .analytics-route .analytics-card {
+    padding: 0.9rem;
+  }
+}
+
+/* Stat cards: exact values from .resident-route .schedule-stat */
+.analytics-route .analytics-summary-card {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid #71867d;
+  border-radius: 16px;
+  background: #E6EEEA;
+  box-shadow: 6px 6px 14px #bdcec5, -6px -6px 14px #f7fffb;
+}
+.analytics-route .analytics-summary-card p {
+  margin: 0;
+  color: #40584E;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.analytics-route .analytics-summary-card strong {
+  color: #0F6F5A;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* Headings: exact values from .resident-route .schedule-progress-head */
+.analytics-route .analytics-section-band h3,
+.analytics-route .analytics-card-heading h4 {
+  margin: 0;
+  color: #1F2D28;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.analytics-route .analytics-section-band p,
+.analytics-route .analytics-card-heading p {
+  margin: 0.2rem 0 0;
+  color: #40584E;
+  font-size: 0.8rem;
+}
+
+/* Stat cards: label and number only, arranged like the Schedule stats */
+.analytics-route .analytics-summary-card > :not(p):not(strong) {
+  display: none !important;
+}
+.analytics-route .analytics-summary-card {
+  align-content: start;
+  justify-items: start;
+  text-align: left;
+}
+.analytics-route .analytics-summary-card p {
+  margin: 0;
+  line-height: 1.3;
+}
+.analytics-route .analytics-summary-card strong {
+  display: block;
+  margin-top: 0.35rem;
+}
+
+/* Stat cards: label and number only, arranged like the Schedule stats */
+.analytics-route .analytics-summary-card > :not(p):not(strong) {
+  display: none !important;
+}
+.analytics-route .analytics-summary-card {
+  align-content: start;
+  justify-items: start;
+  text-align: left;
+}
+.analytics-route .analytics-summary-card p {
+  margin: 0;
+  line-height: 1.3;
+}
+.analytics-route .analytics-summary-card strong {
+  display: block;
+  margin-top: 0.35rem;
+}
+
+/* Undo the hide rule: show the card contents again */
+.analytics-route .analytics-summary-card > :not(p):not(strong) {
+  display: revert !important;
+}
+
+/* ---------- Clean-up: remove letter tiles, flatten nested cards ---------- */
+.analytics-route .analytics-summary-card .analytics-summary-icon {
+  display: none !important;
+}
+
+.analytics-route .analytics-summary-card > div {
+  display: grid;
+  gap: 0.25rem;
+  justify-items: start;
+  text-align: left;
+}
+
+.analytics-route .analytics-section .analytics-card {
+  box-shadow: none;
+  background: #EEF5F1;
+  border: 1px solid #dfece5;
+  padding: 1rem;
+}
+
+/* ---------- Final clean-up pass ---------- */
+/* Stat cards: centered, no extra empty height */
+.analytics-route .analytics-summary-card {
+  align-content: center !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+.analytics-route .analytics-summary-card strong { margin-top: 0.2rem !important; }
+
+/* Stat number colors (accent classes) */
+.analytics-route .analytics-summary-card strong.is-danger { color: #B42323 !important; }
+.analytics-route .analytics-summary-card strong.is-orange { color: #E87928 !important; }
+.analytics-route .analytics-summary-card strong.is-green  { color: #0F6F5A !important; }
+
+/* Section headers: tighter and consistent */
+.analytics-route .analytics-section-band {
+  padding-bottom: 0.6rem !important;
+  margin-bottom: 0.9rem !important;
+}
+.analytics-route .analytics-section-band p { margin: 0.15rem 0 0 !important; }
+
+/* Flatten nested cards: one level of box only, same style everywhere */
+.analytics-route .analytics-section .analytics-card,
+.analytics-route .analytics-senior-card {
+  box-shadow: none !important;
+  background: #EEF5F1 !important;
+  border: 1px solid #dfece5 !important;
+}
+
+/* Section icons: larger and clearer */
+.analytics-route .analytics-title-icon { width: 34px !important; height: 34px !important; }
+
+/* Analytics Pages links: card rows like the Reports list */
+.analytics-route a.reports-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 0.6rem;
+  border: 1px solid #71867d;
+  border-radius: 16px;
+  background: #E6EEEA;
+  box-shadow: 6px 6px 14px #bdcec5, -6px -6px 14px #f7fffb;
+  color: #1F2D28;
+  text-decoration: none;
+}
+.analytics-route a.reports-list-item:hover { background: #EEF5F1; }
+
+/* ---------- Header typography: match Health Center Calendar ---------- */
+.analytics-route .analytics-page-heading > div:first-child {
+  border-left: 3px solid #0F6F5A;
+  padding-left: 0.9rem;
+}
+.analytics-route .analytics-page-heading > div:first-child > *:first-child {
+  color: #0F6F5A;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0 0 0.35rem;
+}
+.analytics-route .analytics-page-heading h1,
+.analytics-route .analytics-page-heading h2 {
+  color: #1F2D28;
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0 0 0.45rem;
+}
+.analytics-route .analytics-page-heading > div:first-child > p:last-child {
+  color: #40584E;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ---------- Hero typography: exact Schedule header values ---------- */
+.analytics-route .analytics-page-heading > div:first-child > *:first-child {
+  color: #0f6f5a;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.analytics-route .analytics-page-heading h1,
+.analytics-route .analytics-page-heading h2 {
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.analytics-route .analytics-page-heading > div:first-child > p:last-child {
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+/* ---------- Section descriptions: always under the title ---------- */
+.analytics-route .analytics-section-band,
+.analytics-route .analytics-section-heading,
+.analytics-route .analytics-card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.6rem;
+}
+.analytics-route .analytics-section-band h3,
+.analytics-route .analytics-section-heading h3,
+.analytics-route .analytics-card-heading h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+}
+.analytics-route .analytics-section-band p,
+.analytics-route .analytics-section-heading p,
+.analytics-route .analytics-card-heading p,
+.analytics-route .analytics-section-band h3 ~ p,
+.analytics-route .analytics-section-heading h3 ~ p {
+  flex-basis: 100%;
+  display: block;
+  margin: 0.25rem 0 0 2.6rem !important;
+  font-size: 0.8rem;
+  color: #40584E;
+}
+
+/* ---------- Bring inner containers close under the description ---------- */
+.analytics-route .analytics-section-band {
+  padding-bottom: 0.25rem !important;
+  margin-bottom: 0.35rem !important;
+}
+.analytics-route .analytics-section-band p {
+  margin-bottom: 0 !important;
+}
+.analytics-route .analytics-section-band + * {
+  margin-top: 0 !important;
+}
+.analytics-route .analytics-section-heading,
+.analytics-route .analytics-card-heading {
+  margin-bottom: 0.35rem;
+}
+
+/* ---------- Move containers closer to the description ---------- */
+.analytics-route .analytics-section-band {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+  border-bottom: 0 !important;
+}
+.analytics-route .analytics-section-band p {
+  line-height: 1.3 !important;
+}
+.analytics-route .analytics-section-band + * {
+  margin-top: -0.2rem !important;
+}
+
+/* ---------- Social Pension card: icon beside the title ---------- */
+.analytics-route .analytics-senior-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+}
+.analytics-route .analytics-senior-head p { margin: 0; }
+
+/* ---------- Hero: keep only one green bar ---------- */
+.analytics-route .analytics-page-heading > div:first-child {
+  border-left: 0 !important;
+  padding-left: 0 !important;
+}
+
+/* ---------- Hero: bar on the layout edge, text inset from it ---------- */
+.analytics-route .analytics-page-heading {
+  padding-left: 0.9rem !important;
+}
+.analytics-route .analytics-page-heading > div:first-child {
+  padding-left: 0 !important;
+  border-left: 0 !important;
+}
+
+/* ---------- Hero: one green bar on the layout edge, text inset ---------- */
+.analytics-route .analytics-page-heading > div {
+  position: relative !important;
+  padding-left: 1rem !important;
+  border-left: 0 !important;
+}
+.analytics-route .analytics-page-heading > div::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 3px !important;
+  height: auto !important;
+  background: #0F6F5A !important;
+  border-radius: 2px;
+}
+
+/* ---------- Hero: indent the text lines away from the bar ---------- */
+.analytics-route .analytics-page-heading > div > p,
+.analytics-route .analytics-page-heading > div > h2,
+.analytics-route .analytics-page-heading > div > span {
+  margin-left: 1rem !important;
+}
+
+/* ---------- Top bar: same layout as the image ---------- */
+.analytics-topbar > div > p,
+.resident-topbar > div > p {
+  color: #6d817a !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase;
+  margin: 0 0 0.2rem;
+}
+.analytics-topbar > div > h1,
+.resident-topbar > div > h1,
+.resident-topbar > div > h2 {
+  color: #1F2D28 !important;
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  line-height: 1.2;
+  margin: 0;
+}
+
+/* ---------- Top bar (Analytics + Reports): match the Schedule header ---------- */
+.analytics-route .analytics-topbar > div:first-child > p:first-child {
+  color: #6d817a !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  margin: 0 !important;
+}
+.analytics-route .analytics-topbar > div:first-child > h1 {
+  color: #1F2D28 !important;
+  font-size: 1.15rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  margin: 0.2rem 0 0 !important;
+}
+
+/* ---------- Top bar: exact Schedule (resident-topbar) values ---------- */
+.analytics-route .analytics-topbar > div:first-child > p:first-child {
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+.analytics-route .analytics-topbar > div:first-child > h1 {
+  font-size: clamp(1.15rem, 2vw, 1.5rem) !important;
+  font-weight: 700 !important;
+  color: #172a25 !important;
+}
+.analytics-route .analytics-user-copy strong {
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  color: #172a25 !important;
+}
+.analytics-route .analytics-user-copy span {
+  font-size: 0.72rem !important;
+}
+.analytics-route .analytics-avatar {
+  width: 2.5rem !important;
+  height: 2.5rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  border-radius: 0.85rem !important;
+  background: linear-gradient(145deg, #e6f4ee, #d6e8df) !important;
+}
+
+/* ---------- Top bar on every page that uses it (no route wrapper needed) ---------- */
+header.analytics-topbar > div:first-child > p:first-child {
+  color: #6d817a !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  margin: 0 !important;
+}
+header.analytics-topbar > div:first-child > h1 {
+  color: #172a25 !important;
+  font-size: clamp(1.15rem, 2vw, 1.5rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  margin: 0.2rem 0 0 !important;
+}
+header.analytics-topbar .analytics-user-copy strong {
+  color: #172a25 !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+}
+header.analytics-topbar .analytics-user-copy span {
+  font-size: 0.72rem !important;
+}
+header.analytics-topbar .analytics-avatar {
+  width: 2.5rem !important;
+  height: 2.5rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  border-radius: 0.85rem !important;
+  background: linear-gradient(145deg, #e6f4ee, #d6e8df) !important;
+}

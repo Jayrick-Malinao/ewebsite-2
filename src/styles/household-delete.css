@@ -1,0 +1,53 @@
+.household-delete-confirm {
+  text-align: center;
+}
+
+.household-delete-confirm h2 {
+  margin: 0 0 0.75rem;
+  color: #172a25;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.household-delete-confirm > p {
+  margin: 0.5rem 0;
+  color: #40584E;
+}
+
+.household-delete-confirm .households-delete-list {
+  display: inline-block;
+  margin: 0.5rem auto 0.75rem;
+  text-align: left;
+}
+
+.household-delete-confirm .visit-form-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.household-delete-confirm .households-danger-button {
+  padding: 0.6rem 1.2rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: #B42323;
+  color: #FFFFFF;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.household-delete-confirm .households-danger-button:hover {
+  background: #8f1b1b;
+}
+
+.household-delete-confirm .households-danger-button {
+  background: #B42323 !important;
+  color: #FFFFFF !important;
+  border: 1px solid transparent !important;
+}
+
+.household-delete-confirm .households-danger-button:hover {
+  background: #8f1b1b !important;
+}

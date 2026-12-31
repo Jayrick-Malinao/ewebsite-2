@@ -1,0 +1,71 @@
+.health-search {
+  margin-bottom: 1.5rem;
+}
+
+.resident-directory-tools .health-search {
+  margin-bottom: 0;
+}
+
+.health-directory {
+  margin-top: 1.5rem;
+}
+
+.health-directory .resident-directory-heading h3 {
+  margin: 0;
+  color: #164238;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.health-directory .resident-directory-heading p {
+  margin: 0.3rem 0 0;
+  color: #6d817a;
+  font-size: 0.75rem;
+}
+
+.health-table-scroll {
+  overflow-x: auto;
+}
+
+.health-secondary {
+  display: block;
+  margin-top: 0.3rem;
+}
+
+.health-mobile-list {
+  display: none;
+}
+
+.health-empty {
+  padding: 4rem 1rem;
+}
+
+@media (max-width: 700px) {
+  .health-table-scroll {
+    display: none;
+  }
+
+  .health-mobile-list {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .health-mobile-card {
+    border: 1px solid #fff;
+    border-radius: 1rem;
+    background: #f3f9f5;
+    padding: 1rem;
+    box-shadow: var(--resident-shadow);
+    color: #164238;
+    font-size: 0.8rem;
+  }
+
+  .health-mobile-details {
+    margin-top: 1rem;
+    border-top: 1px solid #dfece5;
+    padding-top: 0.5rem;
+    color: #6d817a;
+    overflow-wrap: anywhere;
+  }
+}

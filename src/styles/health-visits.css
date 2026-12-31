@@ -1,0 +1,97 @@
+.visit-form,
+.visit-clinical {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.visit-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.visit-field-wide {
+  grid-column: 1 / -1;
+}
+
+.visit-date-note {
+  color: #164238;
+  font-size: 0.8rem;
+}
+
+.visit-date-note p {
+  color: #6d817a;
+  line-height: 1.5;
+}
+
+.visit-form textarea {
+  width: 100%;
+  min-height: 7rem;
+  resize: vertical;
+  border: 1px solid rgba(22, 66, 56, 0.1);
+  border-radius: 0.8rem;
+  outline: none;
+  background: #f2f8f4;
+  padding: 0.8rem;
+  color: #164238;
+  font: inherit;
+  box-shadow: inset 3px 3px 7px rgba(107, 134, 124, 0.07), inset -3px -3px 7px rgba(255, 255, 255, 0.82);
+}
+
+.visit-form textarea:focus {
+  border-color: rgba(22, 139, 112, 0.55);
+  box-shadow: 0 0 0 3px rgba(22, 139, 112, 0.12);
+}
+
+.visit-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.visit-detail {
+  margin-bottom: 1.5rem;
+}
+
+.visit-detail .resident-detail-item p {
+  white-space: pre-line;
+}
+
+.visit-actions summary {
+  cursor: pointer;
+  list-style: none;
+  font-size: 1.25rem;
+}
+
+.visit-actions summary::-webkit-details-marker {
+  display: none;
+}
+
+.visit-actions > div {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.visit-actions a,
+.visit-actions button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #0f6f5a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.visit-actions button {
+  color: #b42323;
+}
+
+@media (max-width: 700px) {
+  .visit-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

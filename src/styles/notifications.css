@@ -1,0 +1,382 @@
+.notification-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.notification-summary article {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  border-radius: 1.3rem;
+  background: linear-gradient(145deg, #f8fcfa, #eaf2ee);
+  padding: 1.25rem;
+  box-shadow: var(--resident-shadow);
+}
+
+.notification-summary h3 {
+  margin: 0;
+  color: #6d817a;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.notification-summary strong {
+  display: block;
+  margin-top: 0.5rem;
+  color: #164238;
+  font-size: 1.7rem;
+}
+
+.notification-summary article:nth-child(2) strong {
+  color: #e87928;
+}
+
+.notification-list {
+  overflow: visible;
+}
+
+.notification-showing,
+.notification-actions time,
+.notification-already-read {
+  color: #90a49b;
+  font-size: 0.72rem;
+}
+
+.notification-item {
+  display: flex;
+  gap: 1rem;
+  border-top: 1px solid rgba(22, 66, 56, 0.08);
+  background: rgba(248, 252, 250, 0.55);
+  padding: 1.25rem 1.5rem;
+}
+
+.notification-item.is-unread {
+  background: rgba(232, 245, 238, 0.55);
+}
+
+.notification-icon {
+  display: grid;
+  width: 2.7rem;
+  height: 2.7rem;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid white;
+  border-radius: 1rem;
+  background: #edf5f0;
+  box-shadow: var(--resident-shadow);
+  color: #6d817a;
+}
+
+.notification-icon svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.notification-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.notification-title,
+.notification-actions,
+.notification-actions > div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.notification-title {
+  flex-wrap: wrap;
+}
+
+.notification-title h4 {
+  margin: 0;
+  color: #164238;
+  font-size: 0.9rem;
+}
+
+.notification-content p {
+  margin: 0.5rem 0 0;
+  color: #385c52;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.notification-badge {
+  border: 1px solid #d5e5dd;
+  border-radius: 999px;
+  background: #edf5f0;
+  padding: 0.2rem 0.5rem;
+  color: #6d817a;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.notification-badge.is-unread {
+  border-color: #bce2d2;
+  background: #e7f5ee;
+  color: #0f6f5a;
+}
+
+.notification-actions {
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+.notification-actions button,
+.notification-view summary {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #cce8da;
+  border-radius: 0.7rem;
+  background: #e3f3eb;
+  padding: 0.5rem 0.7rem;
+  color: #0f6f5a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.notification-view summary::-webkit-details-marker {
+  display: none;
+}
+
+.notification-expanded,
+.notification-extra {
+  border-radius: 1rem;
+  background: #eff7f2;
+  padding: 1rem;
+  box-shadow: inset 3px 3px 7px rgba(107, 134, 124, 0.08), inset -3px -3px 7px white;
+}
+
+.notification-expanded {
+  margin-top: 0.75rem;
+  color: #164238;
+  font-size: 0.8rem;
+}
+
+.notification-extra {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.8rem;
+  margin: 1rem 0 0;
+}
+
+.notification-extra dt {
+  color: #6d817a;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.notification-extra dd {
+  margin: 0.3rem 0 0;
+  color: #234e43;
+  font-size: 0.8rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .notification-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .notification-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .notification-showing {
+    display: none;
+  }
+}
+
+/* ---------- Notification History: search bar ---------- */
+.notification-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.2rem;
+  border-bottom: 1px solid rgba(22, 66, 56, 0.08);
+}
+.notification-search .resident-button {
+  min-height: 44px;
+}
+
+/* ---------- Notification details: centred card over the page ---------- */
+.notification-view[open] > :not(summary) {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  width: min(92vw, 640px);
+  max-height: 80vh;
+  overflow: auto;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 1.25rem;
+  border: 1px solid rgba(143, 163, 155, 0.55);
+  border-radius: 16px;
+  background: #EEF5F1;
+  box-shadow: none;
+}
+.notification-view table,
+.notification-view dl {
+  width: 100%;
+}
+.notification-view th,
+.notification-view td,
+.notification-view dt,
+.notification-view dd {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Notification details card: clean label and value rows ---------- */
+.notification-view .notification-expanded {
+  display: block;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+.notification-view .notification-expanded > strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #1F2D28;
+  font-size: 1rem;
+}
+.notification-view .notification-expanded > p {
+  margin: 0 0 1rem;
+  color: #40584E;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.notification-view .notification-extra {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 0;
+  border-top: 1px solid rgba(143, 163, 155, 0.45);
+}
+.notification-view .notification-extra > div {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(143, 163, 155, 0.45);
+}
+.notification-view .notification-extra dt {
+  margin: 0;
+  color: #40584E;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.notification-view .notification-extra dd {
+  margin: 0;
+  color: #1F2D28;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+@media (max-width: 560px) {
+  .notification-view .notification-extra > div {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}
+
+/* ---------- Notification details: red Type row ---------- */
+.notification-view .notification-extra > div:first-child {
+  background: #F4B6B6;
+  border-radius: 10px;
+  border-bottom: 0;
+  margin-bottom: 0.35rem;
+  padding: 0.6rem 0.85rem;
+}
+.notification-view .notification-extra > div:first-child dt,
+.notification-view .notification-extra > div:first-child dd {
+  color: #7A1212;
+}
+
+/* ---------- Notification pager: Prev / Next hover in the site theme ---------- */
+.notification-pager a.resident-button {
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.notification-pager a.resident-button:hover,
+.notification-pager a.resident-button:focus-visible {
+  background: #168B70;
+  border-color: #168B70;
+  color: #FFFFFF;
+  box-shadow: 0 6px 14px rgba(22, 66, 56, 0.25);
+  transform: translateY(-1px);
+}
+
+/* ---------- View card: header with close X, hover on View ---------- */
+.notification-view .notification-expanded-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+.notification-view .notification-expanded-head strong {
+  margin-bottom: 0;
+}
+.notification-close {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #71867d;
+  border-radius: 50%;
+  background: #E6EEEA;
+  color: #0F6F5A;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.notification-close:hover,
+.notification-close:focus-visible {
+  background: #168B70;
+  border-color: #168B70;
+  color: #FFFFFF;
+  transform: rotate(90deg);
+}
+.notification-view > summary {
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.notification-view > summary:hover,
+.notification-view > summary:focus-visible {
+  background: #168B70;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* ---------- Notification pager links: Previous / Next hover in the site theme ---------- */
+.resident-route .resident-pagination a {
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.resident-route .resident-pagination a:hover,
+.resident-route .resident-pagination a:focus-visible {
+  background: #168B70;
+  border-color: #168B70;
+  color: #FFFFFF;
+  box-shadow: 0 6px 14px rgba(22, 66, 56, 0.25);
+  transform: translateY(-1px);
+}

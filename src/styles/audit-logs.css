@@ -1,0 +1,449 @@
+/* Audit Logs filter: Filter button opens a centered panel */
+.resident-route .audit-filter {
+  margin: 0 0 1rem;
+}
+.resident-route .audit-filter > summary {
+  list-style: none;
+  display: inline-flex;
+  cursor: pointer;
+}
+.resident-route .audit-filter > summary::-webkit-details-marker {
+  display: none;
+}
+.resident-route .audit-filter[open] > .audit-filter-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(460px, 92vw);
+  max-height: 86vh;
+  overflow-y: auto;
+  z-index: 1000;
+  padding: 1.25rem;
+  border: 1px solid #71867d;
+  border-radius: 16px;
+  background: #E6EEEA;
+  box-shadow: 0 0 0 100vmax rgba(15, 111, 90, 0.18), 6px 6px 14px #bdcec5, -6px -6px 14px #f7fffb;
+}
+.resident-route .audit-filter-head h3 {
+  margin: 0;
+  color: #1F2D28;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.resident-route .audit-filter-head p {
+  margin: 0.2rem 0 0.9rem;
+  color: #40584E;
+  font-size: 0.8rem;
+}
+.resident-route .audit-filter-panel .visit-fields {
+  grid-template-columns: 1fr;
+}
+
+/* ---------- Design pass: match the other features ---------- */
+.resident-route .audit-icon-tile {
+  display: inline-grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  margin-right: 0.55rem;
+  border-radius: 0.6rem;
+  background: #EEF5F1;
+  color: #168B70;
+  box-shadow: 3px 3px 7px #bdcec5, -3px -3px 7px #f7fffb;
+  vertical-align: middle;
+}
+.resident-route .audit-title {
+  display: flex;
+  align-items: center;
+}
+.resident-route .users-summary-card {
+  padding: 1rem 1.1rem;
+  border: 1px solid #71867d;
+  border-radius: 16px;
+  background: #E6EEEA;
+  box-shadow: 6px 6px 14px #bdcec5, -6px -6px 14px #f7fffb;
+}
+.resident-route .users-summary-card h3 {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  color: #40584E;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.resident-route .users-summary-card strong {
+  display: block;
+  margin-top: 0.35rem;
+  color: #0F6F5A;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.resident-route .users-summary-card:last-child strong {
+  font-size: 1.05rem;
+}
+.resident-route .households-table th {
+  color: #40584E;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.resident-route .households-table td {
+  color: #1F2D28;
+  font-size: 0.84rem;
+  vertical-align: middle;
+}
+.resident-route .audit-user {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.resident-route .audit-user strong {
+  display: block;
+  font-size: 0.84rem;
+}
+.resident-route .audit-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.6rem;
+  background: linear-gradient(145deg, #e6f4ee, #d6e8df);
+  color: #0F6F5A;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.resident-route .resident-pagination .reports-button {
+  min-width: 5.5rem;
+  justify-content: center;
+}
+
+/* ---------- Filter panel: no scroll, close button, two-column fields ---------- */
+.resident-route .audit-filter {
+  margin: 0 0 1rem;
+}
+.resident-route .audit-filter-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, 92vw);
+  z-index: 1000;
+  padding: 1.4rem 1.25rem 1.25rem;
+  border: 1px solid #71867d;
+  border-radius: 16px;
+  background: #E6EEEA;
+  box-shadow: 0 0 0 100vmax rgba(15, 111, 90, 0.18), 6px 6px 14px #bdcec5, -6px -6px 14px #f7fffb;
+}
+.resident-route .audit-filter-head {
+  padding-right: 2.5rem;
+}
+.resident-route .audit-filter-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 0.6rem;
+  background: #EEF5F1;
+  color: #40584E;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 3px 3px 7px #bdcec5, -3px -3px 7px #f7fffb;
+}
+.resident-route .audit-filter-close:hover {
+  background: #e2f2eb;
+  color: #0F6F5A;
+}
+.resident-route .audit-filter-panel .visit-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1rem;
+}
+.resident-route .audit-filter-panel .visit-fields > label:first-child,
+.resident-route .audit-filter-panel .visit-form-actions {
+  grid-column: 1 / -1;
+}
+@media (max-width: 600px) {
+  .resident-route .audit-filter-panel .visit-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Table: no side scroll, aligned columns ---------- */
+.resident-route .health-table-scroll {
+  overflow-x: hidden;
+}
+.resident-route .audit-table {
+  width: 100%;
+  table-layout: fixed;
+}
+.resident-route .audit-table th,
+.resident-route .audit-table td {
+  text-align: left;
+  padding: 0.85rem 0.9rem;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+.resident-route .audit-table th:nth-child(1) { width: 16%; }
+.resident-route .audit-table th:nth-child(2) { width: 20%; }
+.resident-route .audit-table th:nth-child(3) { width: 12%; }
+.resident-route .audit-table th:nth-child(4) { width: 12%; }
+.resident-route .audit-table th:nth-child(5) { width: 26%; }
+.resident-route .audit-table th:nth-child(6) { width: 14%; }
+
+/* ---------- Heading text lines up with the title ---------- */
+.resident-route .resident-directory-heading p {
+  margin: 0.2rem 0 0;
+  padding-left: 2.35rem;
+}
+
+/* ---------- Table without IP column: centered content ---------- */
+.resident-route .audit-table th,
+.resident-route .audit-table td {
+  text-align: center;
+}
+.resident-route .audit-user {
+  justify-content: center;
+}
+.resident-route .audit-table th:nth-child(1) { width: 18%; }
+.resident-route .audit-table th:nth-child(2) { width: 22%; }
+.resident-route .audit-table th:nth-child(3) { width: 16%; }
+.resident-route .audit-table th:nth-child(4) { width: 16%; }
+.resident-route .audit-table th:nth-child(5) { width: 28%; }
+
+/* ---------- Date & Time on one line ---------- */
+.resident-route .audit-table th:nth-child(1),
+.resident-route .audit-table td:nth-child(1) {
+  white-space: nowrap;
+}
+.resident-route .audit-table th:nth-child(1) { width: 20%; }
+.resident-route .audit-table th:nth-child(5) { width: 26%; }
+
+/* ---------- Date above time ---------- */
+.resident-route .audit-date span {
+  display: block;
+  white-space: nowrap;
+}
+
+/* ---------- Top cards: same size everywhere, description wraps ---------- */
+.resident-route .users-summary-card:last-child strong {
+  font-size: 1.5rem;
+}
+.resident-route .users-summary-card strong span {
+  display: block;
+  white-space: nowrap;
+}
+.resident-route .audit-table td:nth-child(5) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.resident-route .audit-table {
+  min-width: 0;
+}
+
+/* ---------- Table fits its card; Description wraps; date and time centered ---------- */
+.resident-route .health-table-scroll {
+  overflow-x: hidden !important;
+}
+.resident-route .audit-table {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  table-layout: fixed !important;
+}
+.resident-route .audit-table th,
+.resident-route .audit-table td {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+.resident-route .audit-table td:nth-child(5),
+.resident-route .audit-table th:nth-child(5) {
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+}
+.resident-route .audit-table td.audit-date {
+  white-space: normal !important;
+}
+.resident-route .audit-table td.audit-date span {
+  display: block !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+
+/* ---------- Header centered over its column ---------- */
+.resident-route .audit-table thead th {
+  text-align: center !important;
+  text-align-last: center !important;
+  padding: 0.85rem 0.9rem !important;
+  justify-content: center !important;
+  display: table-cell !important;
+}
+.resident-route .audit-table thead th:first-child,
+.resident-route .audit-table tbody td:first-child {
+  padding-left: 0.9rem !important;
+  padding-right: 0.9rem !important;
+}
+
+/* ---------- Icon size: match the other features ---------- */
+.resident-route .audit-icon-tile {
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-right: 0.7rem;
+  border-radius: 0.8rem;
+}
+.resident-route .audit-icon-tile svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.resident-route .audit-filter-panel .audit-filter-head h3 {
+  font-size: 1.05rem;
+}
+.resident-route .audit-filter > .reports-button svg,
+.resident-route .audit-filter > button svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+/* ---------- Top stat cards: themed and attractive ---------- */
+.resident-route .users-summary-card {
+  position: relative;
+  overflow: hidden;
+  padding: 1.1rem 1.2rem 1.35rem;
+  border: 1px solid rgba(113, 134, 125, 0.55);
+  border-radius: 16px;
+  background: linear-gradient(145deg, #f8fcfa, #eaf2ee);
+  box-shadow: 6px 6px 14px #bdcec5, -6px -6px 14px #f7fffb;
+}
+.resident-route .users-summary-card::after {
+  content: "";
+  position: absolute;
+  left: 1.2rem;
+  right: 1.2rem;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, #168B70, #A8DCC4);
+}
+.resident-route .users-summary-card > div {
+  display: grid;
+  gap: 0.8rem;
+}
+.resident-route .users-summary-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0;
+  color: #40584E;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.resident-route .users-summary-card .audit-icon-tile {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 0.9rem;
+  background: linear-gradient(145deg, #e6f4ee, #d6e8df);
+  box-shadow: 3px 3px 7px #bdcec5, -3px -3px 7px #f7fffb;
+}
+.resident-route .users-summary-card strong {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  color: #0F6F5A;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.resident-route .users-summary-card:last-child strong span:first-child {
+  font-size: 1.25rem;
+}
+.resident-route .users-summary-card:last-child strong span:last-child {
+  color: #40584E;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* ---------- User cell: remove the box behind the name ---------- */
+.resident-route .audit-table td.audit-user > div {
+  background: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  display: grid !important;
+  gap: 0.15rem;
+  text-align: left;
+}
+.resident-route .audit-table td.audit-user {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ---------- User name and email: plain text, no box ---------- */
+.resident-route .audit-table td.audit-user,
+.resident-route .audit-table td.audit-user .audit-user-text {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+.resident-route .audit-user-text {
+  display: grid;
+  gap: 0.15rem;
+  text-align: left;
+}
+.resident-route .audit-user-text strong {
+  display: block;
+  font-size: 0.84rem;
+}
+
+/* ---------- Row hover: every cell changes together ---------- */
+.resident-route .audit-table tbody td {
+  background: transparent !important;
+  transition: background 0.15s ease;
+}
+.resident-route .audit-table tbody tr:hover td {
+  background: #F8FCFA !important;
+}
+
+/* ---------- User cell: normal table cell, no leftover strip ---------- */
+.resident-route .audit-table td.audit-user {
+  display: table-cell !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  white-space: normal !important;
+}
+.resident-route .audit-table td.audit-user .audit-avatar {
+  display: inline-grid !important;
+  margin: 0 0.6rem 0 0 !important;
+  vertical-align: middle;
+}
+.resident-route .audit-table td.audit-user .audit-user-text {
+  display: inline-grid !important;
+  vertical-align: middle;
+  text-align: left;
+}
+.resident-route .audit-table td.audit-user::before,
+.resident-route .audit-table td.audit-user::after,
+.resident-route .audit-table td.audit-user .audit-user-text::before,
+.resident-route .audit-table td.audit-user .audit-user-text::after {
+  content: none !important;
+  display: none !important;
+}
