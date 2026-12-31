@@ -2,6 +2,7 @@ import type { Role } from "@/lib/roles";
 
 // Icon paths (same SVG shapes as the Laravel sidebars)
 export const ICON_PATHS = {
+  map: ["M9 3L3 5v16l6-2 6 2 6-2V3l-6 2-6-2z", "M9 3v16M15 5v16"],
   dashboard: ["M3 10.5L12 3l9 7.5v9a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 19.5v-9z", "M9 21v-6h6v6"],
   users: ["M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2", "M9 3a4 4 0 100 8 4 4 0 000-8z", "M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"],
   household: ["M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"],
@@ -69,6 +70,7 @@ export function navForRole(role: Role): NavSection[] {
       return [
         { title: "Main", items: [
           { label: "Dashboard", href: "/admin/dashboard", icon: "dashboard", exact: true, available: true },
+          { label: "Barangay Map", href: "/barangay-map", icon: "map", available: true },
           { label: "Users", href: "/users", icon: "users", available: true },
         ] },
         RECORDS,
@@ -85,6 +87,7 @@ export function navForRole(role: Role): NavSection[] {
       return [
         { title: "Main", items: [
           { label: "Dashboard", href: "/healthworker/dashboard", icon: "dashboard", exact: true, available: true },
+          { label: "Barangay Map", href: "/barangay-map", icon: "map", available: true },
         ] },
         RECORDS,
         PROGRAMS,
@@ -95,6 +98,7 @@ export function navForRole(role: Role): NavSection[] {
       return [
         { title: "Main", items: [
           { label: "Dashboard", href: "/official/dashboard", icon: "dashboard", exact: true, available: true },
+          { label: "Barangay Map", href: "/barangay-map", icon: "map", available: true },
         ] },
         { title: "Monitoring", items: [
           { label: "Residents", href: "/residents", icon: "resident", available: true },

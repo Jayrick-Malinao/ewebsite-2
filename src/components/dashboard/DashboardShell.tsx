@@ -44,6 +44,12 @@ export default function DashboardShell({ role, name, centerName, children }: Pro
   const navRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const open = openPath === pathname;
+  const [navCollapsed, setNavCollapsed] = useState(false);
+  useEffect(() => {
+    const onToggle = (e: Event) => setNavCollapsed(Boolean((e as CustomEvent).detail));
+    window.addEventListener("dash-nav-toggle", onToggle);
+    return () => window.removeEventListener("dash-nav-toggle", onToggle);
+  }, []);
 
   const sections = navForRole(role);
   const home = ROLE_HOME[role];
@@ -154,7 +160,7 @@ export default function DashboardShell({ role, name, centerName, children }: Pro
 
       <div className={`dash-overlay${open ? " is-open" : ""}`} onClick={() => { setOpenPath(null); menuButtonRef.current?.focus(); }} aria-hidden="true" />
 
-      <aside id="dash-sidebar" className={`dash-sidebar${open ? " is-open" : ""}`} aria-label="Sidebar" onTransitionEnd={(event) => {
+      <aside id="dash-sidebar" className={`dash-sidebar${open ? " is-open" : ""}`} aria-label="Sidebar" style={navCollapsed ? { display: "none" } : undefined} onTransitionEnd={(event) => {
         if (event.target === event.currentTarget && event.propertyName === "transform" && open) {
           focusVisibleNavItem();
         }
@@ -236,7 +242,7 @@ export default function DashboardShell({ role, name, centerName, children }: Pro
         </div>
       </aside>
 
-      <div className="dash-content">{children}</div>
+      <div className={navCollapsed ? "dash-content is-nav-hidden" : "dash-content"} style={navCollapsed ? { marginLeft: 0 } : undefined}>{children}</div>
     </div>
   );
 }
